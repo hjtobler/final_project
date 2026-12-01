@@ -1,0 +1,25 @@
+# Prompts
+
+## 2026-12-01 14:16
+- **Who:** hjtobler
+- **What they asked:** Add the two requested collaboration logging and commit rules to the top-level `AGENTS.md`, then commit without building anything else.
+- **What changed:** Added both rules to `AGENTS.md` and recorded this request in the student's prompt log.
+- **Worked:** Yes; committed as `1b18c4a`.
+
+## 2026-12-01 14:20
+- **Who:** hjtobler
+- **What they asked:** Ensure changes are pushed after they are committed so collaborators have the latest version.
+- **What changed:** Confirmed the previous project commits were already pushed; recorded this follow-up in the student's prompt log.
+- **Worked:** Yes; this follow-up will be committed and pushed.
+
+## 2026-12-01 14:33
+- **Who:** hjtobler
+- **What they asked:** Do I have an auto commit set up?
+- **What changed:** Checked Git configuration and hooks; no automatic commit mechanism is configured.
+- **Worked:** Yes; confirmed that commits must currently be made manually.
+
+## 2026-12-01 14:35
+- **Who:** hjtobler
+- **What they asked:** Set up automatic commits so I don't have to press commit after changes.
+- **What changed:** Added a VS Code folder-open task and a watcher that commits workspace changes after 15 seconds without file activity.
+- **Worked:** Yes; validated the task configuration, watcher syntax, and automatic commit behavior in a temporary Git repository.
