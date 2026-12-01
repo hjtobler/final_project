@@ -17,3 +17,9 @@
 - **What they asked:** Do I have an auto commit set up?
 - **What changed:** Checked Git configuration and hooks; no automatic commit mechanism is configured.
 - **Worked:** Yes; confirmed that commits must currently be made manually.
+
+## 2026-12-01 14:35
+- **Who:** hjtobler
+- **What they asked:** Set up automatic commits so I don't have to press commit after changes.
+- **What changed:** Added a VS Code folder-open task and a watcher that commits workspace changes after 15 seconds without file activity.
+- **Worked:** Yes; validated the task configuration, watcher syntax, and automatic commit behavior in a temporary Git repository.

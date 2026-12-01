@@ -79,3 +79,10 @@
 
 **Summary of response:** Checked the Git configuration and hooks. No automatic commit mechanism is configured; the project instructions describe manual commits.
 **Files changed:** `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-01 14:35 (local time)
+**Prompt:**
+> Okay set that up so that I dont have to worry about pressing commit after changes
+
+**Summary of response:** Added a VS Code workspace task that starts a local auto-commit watcher on folder open. It commits saved workspace changes after 15 seconds without file activity; pushing is unavailable because no Git remote is configured.
+**Files changed:** `AGENTS.md`, `.vscode/tasks.json`, `.vscode/auto-commit.ps1`, `prompts.md`, `prompt-logs/hjtobler.md`
