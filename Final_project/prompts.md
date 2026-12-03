@@ -65,3 +65,21 @@
 - **What they asked:** i like these suggestions. apply them to the spec
 - **What changed:** Expanded `spec.md` into a presentation-ready desktop web-app specification covering the procurement log, separate statuses, manual critical-path flags, local saving and backup, CSV rules, page behavior, and acceptance checks. Recorded this prompt in the individual prompt log.
 - **Worked:** Yes; the spec now defines the agreed first-version behavior and validation expectations.
+
+## 2026-12-03 14:10
+- **Who:** ethan-tid
+- **What they asked:** Can you fix it so that the contributers can collaborate
+- **What changed:** Checked repository authentication options after the push was rejected; confirmed the repo uses HTTPS with macOS Keychain, GitHub CLI is not installed, and SSH host authentication is not configured. Asked whether the request was about GitHub or app data sharing.
+- **Worked:** In progress; clarified that the goal is GitHub collaboration.
+
+## 2026-12-03 14:11
+- **Who:** ethan-tid
+- **What they asked:** github
+- **What changed:** Confirmed the request concerns GitHub pull/push access, not multi-user app storage.
+- **Worked:** In progress; local GitHub authentication needs to be refreshed.
+
+## 2026-12-03 14:12
+- **Who:** ethan-tid
+- **What they asked:** can i just try to sign in again
+- **What changed:** Confirmed that signing back into GitHub through VS Code is the appropriate next step before retrying the push.
+- **Worked:** Pending sign-in and push verification.
