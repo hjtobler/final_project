@@ -29,3 +29,9 @@
 - **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
 - **What changed:** Fetched and pulled `origin/main`; it was already up to date at `291e26b`. Recorded the request in the student's prompt log.
 - **Worked:** Yes; confirmed the local and remote `main` branches point to the same commit, with no newer teammate changes.
+
+## 2026-12-03 13:21
+- **Who:** hjtobler
+- **What they asked:** Read the current spec purpose, identify what details are needed for a brief spec, then write it after clarification.
+- **What changed:** Reviewed the draft and asked focused questions about users, procurement fields, status rules, schedule logic, and data handling. Left the existing uncommitted `spec.md` draft untouched pending answers.
+- **Worked:** In progress; awaiting clarification before drafting the brief spec section.
