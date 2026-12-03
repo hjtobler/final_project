@@ -41,3 +41,9 @@
 - **What they asked:** Clarified the audience, coordination goal, procurement fields, hot/long-lead/due rules, and schedule inputs; asked for the data-handling question to be explained and repeated.
 - **What changed:** Recorded the requirements and asked a focused follow-up about float/critical-path calculation and data saving, sharing, and import/export.
 - **Worked:** In progress; awaiting these final decisions before writing the brief spec section.
+
+## 2026-12-03 13:35
+- **Who:** hjtobler
+- **What they asked:** Confirmed the app should calculate critical path and float from entered milestones and predecessor relationships, use sample data without persistence, and support CSV import/export.
+- **What changed:** Rewrote `spec.md` as a concise first-version specification covering users, pages, records, schedule flags, data handling, and deferred details.
+- **Worked:** Yes; the brief now reflects the answers and marks unresolved implementation details for later elaboration.

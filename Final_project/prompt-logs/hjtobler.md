@@ -119,3 +119,10 @@
 
 **Summary of response:** Captured the intended users, record fields, urgency definitions, and schedule granularity. Asked a brief follow-up to clarify critical-path/float calculation and what data should be saved, shared, or exported.
 **Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/hjtobler.md`
+
+## 2026-12-03 13:35 (local time)
+**Prompt:**
+> critical_path=Calculate them from user-entered milestone dates and predecessor relationships, data_storage=Sample data only; edits do not persist, import_export=Import and export CSV
+
+**Summary of response:** Wrote a concise first-version procurement-app specification with the agreed pages, user-entered schedule relationships and calculated critical path/float, urgency rules, CSV import/export, and no persistent storage. Left detailed calculations, field formats, mobile behavior, and validation cases for later elaboration.
+**Files changed:** `Final_project/spec.md`, `Final_project/prompts.md`, `Final_project/prompt-logs/hjtobler.md`
