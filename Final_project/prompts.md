@@ -35,3 +35,9 @@
 - **What they asked:** Read the current spec purpose, identify what details are needed for a brief spec, then write it after clarification.
 - **What changed:** Reviewed the draft and asked focused questions about users, procurement fields, status rules, schedule logic, and data handling. Left the existing uncommitted `spec.md` draft untouched pending answers.
 - **Worked:** In progress; awaiting clarification before drafting the brief spec section.
+
+## 2026-12-03 13:34
+- **Who:** hjtobler
+- **What they asked:** Clarified the audience, coordination goal, procurement fields, hot/long-lead/due rules, and schedule inputs; asked for the data-handling question to be explained and repeated.
+- **What changed:** Recorded the requirements and asked a focused follow-up about float/critical-path calculation and data saving, sharing, and import/export.
+- **Worked:** In progress; awaiting these final decisions before writing the brief spec section.

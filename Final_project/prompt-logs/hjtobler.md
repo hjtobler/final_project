@@ -104,3 +104,18 @@
 
 **Summary of response:** Reviewed the existing purpose and spec outline, preserved the user's uncommitted draft, and asked for the few product decisions needed to write a useful brief spec. The spec section will be written after the answers arrive.
 **Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/hjtobler.md`
+
+## 2026-12-03 13:34 (local time)
+**Prompt:**
+> users_and_goal=Project engineers and managers will use this and this should keep them informed about the schedule and coordinate with trade partneres to get their submittals and coordination about order dates and deliveries, and any heads up about longer lead times.
+>
+> procurement_fields=there will be a schedule ID number, Lead time, Submittal status, Name of material, Phase of construction, Date to obtain the submittal, date to submit, date to order, date to be approved, and date on site, float, notes.
+>
+> status_rules=Hot items are: items that will push critical path, and if they are out of float. Long lead items: are anything you can't get within 2 months. and Submittal due/overdue: if any of the submittal dates are past and the action has not been completed it is due or overdue depending on how far past the date it is. if it is the same date that its due then it is due not overdue yet, the next day it is overdue.
+>
+> schedule_logic=the user will enter milestones and critical path relationships. the timline granularity is an individual workday with the weekends compressed but still visual
+>
+> data_handling=elaborate on this question and ask it again
+
+**Summary of response:** Captured the intended users, record fields, urgency definitions, and schedule granularity. Asked a brief follow-up to clarify critical-path/float calculation and what data should be saved, shared, or exported.
+**Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/hjtobler.md`
