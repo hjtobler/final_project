@@ -59,3 +59,9 @@
 - **What they asked:** Commit these changes and push them to GitHub.
 - **What changed:** Committed the pending `spec.md` edits clarifying the overview's submittal schedule and that the app uses imported schedules, then pushed to GitHub.
 - **Worked:** Yes; the changes were pushed to `main`.
+
+## 2026-12-03 14:01
+- **Who:** ethan-tid
+- **What they asked:** i like these suggestions. apply them to the spec
+- **What changed:** Expanded `spec.md` into a presentation-ready desktop web-app specification covering the procurement log, separate statuses, manual critical-path flags, local saving and backup, CSV rules, page behavior, and acceptance checks. Recorded this prompt in the individual prompt log.
+- **Worked:** Yes; the spec now defines the agreed first-version behavior and validation expectations.
