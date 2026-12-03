@@ -53,3 +53,9 @@
 - **What they asked:** Use the active collaborator's GitHub username in the `Who` field of `prompts.md`, changing it for each collaborator.
 - **What changed:** Clarified the username rule in `AGENTS.md` and created this collaborator's individual prompt log.
 - **Worked:** Yes; future entries now use the active collaborator's GitHub username rather than a fixed repository-owner name.
+
+## 2026-12-03 13:45
+- **Who:** LandonC-26
+- **What they asked:** Commit these changes and push them to GitHub.
+- **What changed:** Committed the pending `spec.md` edits clarifying the overview's submittal schedule and that the app uses imported schedules, then pushed to GitHub.
+- **Worked:** Yes; the changes were pushed to `main`.

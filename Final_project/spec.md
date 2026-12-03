@@ -6,7 +6,7 @@
 The Procurement Overview helps project engineers and managers coordinate with trade partners on submittals, procurement, orders, and deliveries. It highlights schedule risks and long-lead materials so the team can act before work is delayed.
 
 ### Core pages
-- **Overview:** hot items, submittals due or overdue, long-lead items, a two-week look-ahead Gantt chart, and a critical-path overview.
+- **Overview:** hot items, submittals due or overdue, long-lead items, a two-week look-ahead Gantt chart submittal schedule, and a critical-path overview.
 - **Three-month procurement schedule:** a Gantt chart of procurement activities.
 - **Three-month critical-path look-ahead:** milestones and activities affecting the critical path.
 - **Procurement log:** the project's procurement records.
@@ -28,4 +28,4 @@ Provide sample procurement data and support CSV import and export. Changes are n
 Specify field formats and allowed values, exact schedule and float calculation rules, CSV columns, detailed page behavior and mobile layout, and hand-worked validation cases.
 
 ### Out of scope for the first version
-Persistent storage and live multi-user team data.
+Persistent storage and live multi-user team data. This is not a scheduling app this will take imported schedules and use that.
