@@ -101,3 +101,9 @@
 - **What they asked:** push_all
 - **What changed:** Confirmed authorization to push all local commits, including the Computer Use request.
 - **Worked:** Yes; proceeding with the requested push.
+
+## 2026-12-03 14:29
+- **Who:** LandonC-26
+- **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
+- **What changed:** Fast-forwarded to the five latest commits, summarized the teammate's procurement-spec expansion and prompt-log updates, and restored the local validation/workflow/screen notes into the updated spec.
+- **Worked:** Yes; `main` was pulled to `a5fcddf` and the local spec additions were preserved.

@@ -48,3 +48,21 @@ The app runs in a desktop browser and stores data only in that browser on that d
 - Verify submittal due/overdue and delivery overdue behavior around their respective dates.
 - Import valid template CSV rows; verify duplicates and invalid dates are reported and not silently imported. Export the records and verify the exported columns match the template.
 - Download a JSON backup, change or remove a record, restore the backup, and verify the original project data returns.
+
+### Validation Plan
+For every part and feature of this app, test that it works as intended. If a test fails, fix the bug until it passes. Then test for accidental mistakes, such as trying to upload an Excel file to a CSV-only dropbox. If those tests fail, identify the problem and ask the user for clarification about the direction of the fix. After those tests pass, stress test the app to twice its intended capacity. If something crashes or breaks, diagnose the fault and ask the user which direction to take the patch. The validation session is complete when these tests pass.
+
+### Team Workflow Plan
+Jack and Landon chose the problem.
+Jack set up the repository, GitHub, and VS Code file outline.
+Landon wrote a rough outline of the spec to elaborate on.
+Ethan elaborated on the spec and finalized it for use in building the app.
+Landon and Jack added and elaborated on the validation and team workflow plans.
+Landon wrote the app users, screens, and structure section.
+
+### App Users, Screens, & Structure
+The users will be project managers and project engineers.
+
+There will be four screens: an overview, a three-month look-ahead Gantt chart, a three-month critical-path Gantt chart, and the full procurement log with all its rows and columns.
+
+The structure is a web app that uses CSV files.
