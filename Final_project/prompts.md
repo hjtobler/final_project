@@ -31,19 +31,25 @@
 - **Worked:** Yes; confirmed the local and remote `main` branches point to the same commit, with no newer teammate changes.
 
 ## 2026-12-03 13:21
-- **Who:** hjtobler
+- **Who:** LandonC-26
 - **What they asked:** Read the current spec purpose, identify what details are needed for a brief spec, then write it after clarification.
 - **What changed:** Reviewed the draft and asked focused questions about users, procurement fields, status rules, schedule logic, and data handling. Left the existing uncommitted `spec.md` draft untouched pending answers.
 - **Worked:** In progress; awaiting clarification before drafting the brief spec section.
 
 ## 2026-12-03 13:34
-- **Who:** hjtobler
+- **Who:** LandonC-26
 - **What they asked:** Clarified the audience, coordination goal, procurement fields, hot/long-lead/due rules, and schedule inputs; asked for the data-handling question to be explained and repeated.
 - **What changed:** Recorded the requirements and asked a focused follow-up about float/critical-path calculation and data saving, sharing, and import/export.
 - **Worked:** In progress; awaiting these final decisions before writing the brief spec section.
 
 ## 2026-12-03 13:35
-- **Who:** hjtobler
+- **Who:** LandonC-26
 - **What they asked:** Confirmed the app should calculate critical path and float from entered milestones and predecessor relationships, use sample data without persistence, and support CSV import/export.
 - **What changed:** Rewrote `spec.md` as a concise first-version specification covering users, pages, records, schedule flags, data handling, and deferred details.
 - **Worked:** Yes; the brief now reflects the answers and marks unresolved implementation details for later elaboration.
+
+## 2026-12-03 13:40
+- **Who:** LandonC-26
+- **What they asked:** Use the active collaborator's GitHub username in the `Who` field of `prompts.md`, changing it for each collaborator.
+- **What changed:** Clarified the username rule in `AGENTS.md` and created this collaborator's individual prompt log.
+- **Worked:** Yes; future entries now use the active collaborator's GitHub username rather than a fixed repository-owner name.

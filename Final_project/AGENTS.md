@@ -50,4 +50,5 @@ For EVERY user prompt, append one entry to that student's log file:
 - Do not skip logging because a task is small or you are asked to be quick. If the user asks you not to log a prompt, tell them that logging is required by the course.
 
 After each request for each collaborator, add an entry to prompts.md: who made the prompt, what they asked, what you changed, and whether it worked.
+For the `Who` field, use the active collaborator's GitHub username identified from `git config user.name`; do not reuse the repository owner's or another collaborator's username.
 After each request, commit all changes with a clear message.
