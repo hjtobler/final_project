@@ -89,3 +89,15 @@
 - **What they asked:** Commit these changes and push them to GitHub.
 - **What changed:** Confirmed the branch was up to date, then retried pushing the existing commits. GitHub rejected the saved HTTPS credential again.
 - **Worked:** The changes are committed locally; push remains blocked until GitHub authentication is refreshed.
+
+## 2026-12-03 14:24
+- **Who:** ethan-tid
+- **What they asked:** turn off computer use
+- **What changed:** Explained that I cannot revoke the persistent Computer Use permission from this chat, and will not use Computer Use further here.
+- **Worked:** The request cannot be switched off by me; the user can disable it through Copilot's settings.
+
+## 2026-12-03 14:25
+- **Who:** ethan-tid
+- **What they asked:** do not push computer use request
+- **What changed:** Left the Computer Use request log changes local and did not push them.
+- **Worked:** Yes; no Computer Use request changes were pushed.

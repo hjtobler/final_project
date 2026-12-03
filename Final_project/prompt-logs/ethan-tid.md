@@ -32,3 +32,17 @@
 
 **Summary of response:** Confirmed the branch was up to date and retried the push. GitHub rejected the saved HTTPS credential, so the existing commits remain local until authentication is refreshed.
 **Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/ethan-tid.md`
+
+## 2026-12-03 14:24 (local time)
+**Prompt:**
+> turn off computer use
+
+**Summary of response:** Explained that I cannot revoke the persistent Computer Use permission from this chat and will not use Computer Use further here.
+**Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/ethan-tid.md`
+
+## 2026-12-03 14:25 (local time)
+**Prompt:**
+> do not push computer use request
+
+**Summary of response:** Left the Computer Use request log changes local and did not push them.
+**Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/ethan-tid.md`
