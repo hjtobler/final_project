@@ -125,3 +125,9 @@
 - **What they asked:** Add Inputs, Calculations, and Outputs sections to the spec, with calculations describing relationships between entry dates.
 - **What changed:** Added sections defining record inputs and controls, date/status comparisons and schedule placement, and the app's views, warnings, and exported files.
 - **Worked:** Yes; the date-derived rules are explicit and preserve the spec's boundary against automatic scheduling or critical-path calculations.
+
+## 2026-12-03 14:53
+- **Who:** LandonC-26
+- **What they asked:** Commit these changes and push them to GitHub.
+- **What changed:** Confirmed the branch was already up to date and there were no pending spec changes; recorded the request.
+- **Worked:** Yes; the request log was committed and pushed.
