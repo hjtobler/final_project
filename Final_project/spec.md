@@ -22,6 +22,41 @@ Submittal status values are **Not started**, **In progress**, **Submitted**, **A
 
 Procurement status values are **Not ordered**, **Ordered**, **In transit**, and **On site**. A project engineer or project manager updates statuses and actual dates. Dates do not automatically change statuses; show a validation warning when a milestone status and its actual date appear inconsistent.
 
+## Inputs
+
+The procurement log is the source of truth. Users can enter records in the app, import them from CSV, or restore a JSON project backup. Include sample records on first launch.
+
+Each record uses these inputs:
+- **Required fields:** unique schedule ID, material name, lead time, submittal status, procurement status, and critical-path flag.
+- **Text:** schedule ID, material name, and construction phase use text inputs; construction phase and notes are optional.
+- **Lead time:** a nonnegative number of calendar months.
+- **Submittal status:** dropdown with Not started, In progress, Submitted, Approved, Revise and resubmit, or Not required.
+- **Procurement status:** dropdown with Not ordered, Ordered, In transit, or On site.
+- **Critical-path flag:** Yes/No selection entered by the user.
+- **Dates:** date inputs for submittal obtain-by, submittal due, actual submitted, actual order, actual architect approval, planned on-site, and actual on-site dates. Dates are optional and use `YYYY-MM-DD`.
+- **Notes:** optional text.
+
+CSV import uses these same fields and validates required values, date formats, allowed status values, and duplicate schedule IDs before importing. The Data entry, saving, and CSV section defines import, export, backup, and restore behavior.
+
+## Calculations
+
+The app compares entered values and dates to produce flags and date-based views. It does not create or reschedule activities.
+
+- **Long lead:** flag a record when its lead time is greater than two calendar months.
+- **Hot item:** flag a record as hot when its manually entered critical-path value is Yes. The app does not calculate critical-path membership or float.
+- **Submittal timing:** when a submit-by date is set, compare the current date with it for records whose status is not Submitted, Approved, or Not required. A matching date is due; a later current date is overdue; a future submit-by date is not yet due.
+- **Delivery timing:** when a planned on-site date is set, flag a record as delivery overdue if that date is before the current date and its actual on-site date is blank.
+- **Status/date validation:** compare milestone statuses with their associated actual dates and show a warning when they appear inconsistent. Warnings do not change the entered status or date.
+- **Timeline placement:** place each procurement milestone on the schedule using its entered date. The two-week view spans the next 14 calendar days; three-month views span the next three calendar months. Compress weekends visually but keep them visible. Do not infer milestone dates, task durations, or dependencies.
+
+## Outputs
+
+- **Overview:** hot-item, submittal due/overdue, and long-lead summaries; a two-week submittal look-ahead; and a critical-path summary. Summary items link to the matching procurement-log records.
+- **Three-month procurement schedule:** a Gantt-style timeline with order, architect-approval, and on-site date markers.
+- **Three-month critical-path look-ahead:** a Gantt-style timeline showing records manually marked as critical path, with their dates and statuses.
+- **Procurement log:** searchable, sortable, filterable records with controls to add, edit, and delete entries.
+- **Feedback and files:** status/date warnings, CSV import row errors and valid/rejected counts, downloadable CSV exports, and downloadable/restorable JSON backups.
+
 ## Flags and schedule behavior
 - **Critical path:** the engineer manually marks each record Yes or No. The app does not calculate critical path or float. Remove the float field and do not imply that critical-path status is calculated.
 - **Hot:** a record is hot when its critical-path flag is Yes.
@@ -69,6 +104,11 @@ Fix clear defects and rerun the affected tests. Ask the user for direction only 
 - Ethan elaborated on the spec for implementation.
 - Landon and Jack added the validation and team workflow plans.
 - Landon wrote the initial app users, screens, and structure section.
+- Jack plans the phases of building the app
+- Landon create the beta csv files that the app will use
+- Ethan construct the phases of the app
+- jack and Landon will test and polish the app for its function and looks.
+- Ethan will give it a final look and submit the app.
 
 ### Workflow for future changes
 Pull the latest project changes before starting. Update the spec when a requirement changes, implement the agreed change, and run the relevant acceptance and validation checks. Review the result, then commit and push changes that pass validation. Assignment of ongoing feature ownership and detailed handoff responsibilities is deferred for the team to decide.

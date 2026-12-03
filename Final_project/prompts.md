@@ -119,3 +119,9 @@
 - **What they asked:** Set a typical test load of about 50–100 records with a 250-record stress test; fix clear bugs and ask only when requirements or product direction are unclear; defer detailed workflow and screen-alignment choices; allow project managers and engineers to edit on the same device.
 - **What changed:** Expanded the three requested spec sections, updated directly related user/editor references, and marked unresolved performance, handoff, and layout details for later.
 - **Worked:** Yes; the sections now specify validation stages and capacity, a repeatable workflow, and the four screens/data flow while preserving deferred decisions.
+
+## 2026-12-03 14:50
+- **Who:** LandonC-26
+- **What they asked:** Add Inputs, Calculations, and Outputs sections to the spec, with calculations describing relationships between entry dates.
+- **What changed:** Added sections defining record inputs and controls, date/status comparisons and schedule placement, and the app's views, warnings, and exported files.
+- **Worked:** Yes; the date-derived rules are explicit and preserve the spec's boundary against automatic scheduling or critical-path calculations.

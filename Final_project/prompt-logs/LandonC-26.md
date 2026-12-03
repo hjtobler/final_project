@@ -48,3 +48,14 @@
 
 **Summary of response:** Expanded the validation plan with feature, invalid-input, regression, and capacity checks for typical 50–100 records and a 250-record stress test. Clarified that managers and engineers may edit on one device, and marked detailed role ownership, performance targets, layout, and navigation as deferred.
 **Files changed:** `Final_project/spec.md`, `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
+
+## 2026-12-03 14:50 (local time)
+**Prompt:**
+> we need to have an inputs, calculations and outputs section. the calculations will be calculating the relationships with the dates of an entry. add this to the spec section with similar depth to the rest of the spec.
+>
+> <tagged_files>
+> * c:\College BYU\Fall 2026 @BYU\CCE 270\local_python\Final_Project_270\final_project\Final_project\spec.md
+> </tagged_files>
+
+**Summary of response:** Added Inputs, Calculations, and Outputs sections to the procurement spec. Defined record inputs, date/status comparisons, timeline placement, warnings, and displayed/exported outputs without introducing automatic schedule or critical-path calculations.
+**Files changed:** `Final_project/spec.md`, `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
