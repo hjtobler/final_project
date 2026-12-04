@@ -59,3 +59,9 @@
 - **What they asked:** Keep the phase names associated with the tasks originally assigned to each person.
 - **What changed:** Reviewed the original task assignments and requested clarification on reconciling those roles with the nine-phase ownership split.
 - **Worked:** Pending clarification; no phase assignments changed yet.
+
+## 2026-12-03 18:10
+- **Who:** hjtobler
+- **What they asked:** Create a 9- or 3-phase website build plan, split evenly among the three collaborators and aligned with the later project-history assignments.
+- **What changed:** Added nine sequential phases with three phases per collaborator, preserving Jack's planning and integration role, Landon's beta CSV and testing role, and Ethan's construction and submission role.
+- **Worked:** Yes; the plan includes phase deliverables and completion checks.
