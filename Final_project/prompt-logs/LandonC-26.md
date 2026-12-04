@@ -84,3 +84,10 @@
 
 **Summary of response:** Opened the valid synthetic beta data file in VS Code.
 **Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
+
+## 2026-12-04 10:16 (local time)
+**Prompt:**
+> research on realistic dates for a submittal log and make sure that the beta dates are accurate and chronlogical too. if the submittal was submitted before it was obtained that is a problem.
+
+**Summary of response:** Researched AIA and USACE guidance for coordinated submittal review, approval, procurement, and delivery sequences. Corrected the beta dates so obtain-by precedes submission, approval precedes order, and lead-time estimates align with populated order-to-site intervals; documented that the dates remain illustrative rather than supplier-quoted.
+**Files changed:** `Final_project/01_data/beta_procurement.csv`, `Final_project/01_data/README.md`, `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`

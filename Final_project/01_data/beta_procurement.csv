@@ -1,13 +1,13 @@
 schedule_id,material_name,construction_phase,lead_time_months,submittal_status,submittal_obtain_by_date,submittal_due_date,submittal_submitted_date,procurement_status,order_date,architect_approval_date,planned_on_site_date,actual_on_site_date,critical_path,notes
 BETA-001,Main Switchgear,Electrical rough-in,5.5,In progress,2026-12-08,2026-12-18,,Not ordered,,,,,Yes,Long-lead item with upcoming submittal milestones.
-BETA-002,Air Handling Unit,Mechanical rough-in,6.0,Approved,2026-10-12,2026-10-30,2026-10-23,Ordered,2026-11-04,2026-11-20,2027-01-15,,Yes,Long-lead critical-path equipment.
-BETA-003,Curtain Wall System,Building enclosure,4.0,Submitted,2026-12-01,2026-12-15,2026-12-02,In transit,2026-11-20,,2026-12-22,,Yes,Submitted package with delivery scheduled this month.
-BETA-004,Concrete Reinforcing Steel,Structure,2.0,Not started,2026-12-10,2026-12-17,,Not ordered,,,,,No,Lead time at the two-month threshold.
-BETA-005,Standby Generator,Electrical,3.5,Approved,2026-11-05,2026-11-20,2026-11-18,On site,2026-11-25,2026-12-01,2026-12-03,2026-12-03,Yes,Completed delivery with actual milestone dates.
-BETA-006,Fire Doors and Frames,,0.0,Not required,,,,Ordered,2026-11-30,,,,No,Optional construction phase and zero-month lead time.
-BETA-007,Elevator Package,Vertical transportation,7.0,Revise and resubmit,2026-11-25,2026-12-05,2026-11-28,Ordered,2026-12-01,,2027-02-20,,Yes,Revised submittal is pending review.
+BETA-002,Air Handling Unit,Mechanical rough-in,6.0,Approved,2026-05-04,2026-05-20,2026-05-18,Ordered,2026-06-10,2026-06-09,2026-12-10,,Yes,Six-month lead; order followed architect approval.
+BETA-003,Curtain Wall System,Building enclosure,6.0,Approved,2026-05-01,2026-05-15,2026-05-13,In transit,2026-06-08,2026-06-05,2026-12-08,,Yes,Approved before order; six-month delivery is due this month.
+BETA-004,Concrete Reinforcing Steel,Structure,2.0,Not started,2026-12-10,2026-12-17,,Not ordered,,,2027-03-17,,No,Two-month forecast assumes approval and order by January 17; no order placed yet.
+BETA-005,Standby Generator,Electrical,3.5,Approved,2026-02-02,2026-02-16,2026-02-13,On site,2026-03-04,2026-03-02,2026-06-19,2026-06-18,Yes,Actual delivery arrived one day before the planned date.
+BETA-006,Fire Doors and Frames,,0.5,Not required,,,,Ordered,2026-11-30,,2026-12-14,,No,Optional construction phase; two-week order-to-site forecast.
+BETA-007,Elevator Package,Vertical transportation,7.0,Revise and resubmit,2026-08-03,2026-08-17,2026-08-14,Not ordered,,,,,Yes,Procurement is on hold pending an approved resubmittal.
 BETA-008,Plumbing Fixtures,Plumbing,1.25,In progress,2026-11-24,2026-12-02,,Not ordered,,,,,No,Past submit-by date for overdue-submittal testing.
-BETA-009,Roofing Membrane,Rooftop,2.25,Submitted,2026-12-04,2026-12-16,2026-12-04,In transit,2026-11-28,,2027-01-08,,No,Includes a milestone dated today.
-BETA-010,Fire Alarm Devices,Electrical,3.0,Approved,2026-10-28,2026-11-14,2026-11-12,Ordered,2026-11-18,2026-11-30,2027-01-29,,No,Long-lead material with an approved submittal.
-BETA-011,Acoustic Ceiling Tile,Interior finishes,1.0,Not started,2026-12-15,2026-12-22,,In transit,2026-11-12,,2026-12-12,,No,Future submittal and delivery dates.
-BETA-012,Structural Steel Connections,Structure,3.0,Approved,2026-09-10,2026-09-30,2026-09-25,On site,2026-10-03,2026-10-20,2026-11-15,2026-11-14,No,Past milestones and actual delivery date.
+BETA-009,Roofing Membrane,Rooftop,2.25,Submitted,2026-11-16,2026-11-30,2026-11-25,Not ordered,,,2027-02-18,,No,Forecast assumes approval and order by December 10; order is not yet placed.
+BETA-010,Fire Alarm Devices,Electrical,3.0,Approved,2026-07-01,2026-07-15,2026-07-13,Ordered,2026-08-04,2026-08-03,2026-11-04,,No,Three-month planned delivery date passed; actual arrival is not recorded.
+BETA-011,Acoustic Ceiling Tile,Interior finishes,1.0,Approved,2026-10-01,2026-10-15,2026-10-13,In transit,2026-11-14,2026-10-27,2026-12-14,,No,One-month transit period starts after submittal approval.
+BETA-012,Structural Steel Connections,Structure,3.0,Approved,2026-06-01,2026-06-15,2026-06-12,On site,2026-07-01,2026-06-29,2026-10-01,2026-09-29,No,Actual delivery arrived two days before the planned date.

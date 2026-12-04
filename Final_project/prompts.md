@@ -143,3 +143,9 @@
 - **What they asked:** Open the CSV file in VS Code.
 - **What changed:** Opened `01_data/beta_procurement.csv` in VS Code.
 - **Worked:** Yes; VS Code accepted the file-open command.
+
+## 2026-12-04 10:16
+- **Who:** LandonC-26
+- **What they asked:** Research realistic submittal-log dates and ensure the beta dates are accurate and chronological, especially that submittals are not submitted before they are obtained.
+- **What changed:** Reviewed AIA and USACE submittal sequencing guidance, corrected beta milestone order and lead-time alignment, and documented the synthetic-date assumptions and sources in `01_data/README.md`.
+- **Worked:** Yes; chronology, status/date consistency, and order-to-site lead-time checks passed.
