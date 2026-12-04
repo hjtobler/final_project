@@ -131,3 +131,9 @@
 - **What they asked:** Commit these changes and push them to GitHub.
 - **What changed:** Confirmed the branch was already up to date and there were no pending spec changes; recorded the request.
 - **Worked:** Yes; the request log was committed and pushed.
+
+## 2026-12-04 10:05
+- **Who:** LandonC-26
+- **What they asked:** Create synthetic CSV files for the app using the data-entry requirements in `spec.md`; asked what additional information was needed.
+- **What changed:** Added a 12-row synthetic beta CSV and separate invalid-import fixtures for required fields, statuses, dates, duplicate IDs, and malformed CSV. Documented the files and their intended use in `01_data/README.md`.
+- **Worked:** Yes; the valid dataset passed schema checks, and the invalid fixtures passed header, row-width, and malformed-CSV checks.

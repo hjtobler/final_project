@@ -1,0 +1,3 @@
+schedule_id,material_name,construction_phase,lead_time_months,submittal_status,submittal_obtain_by_date,submittal_due_date,submittal_submitted_date,procurement_status,order_date,architect_approval_date,planned_on_site_date,actual_on_site_date,critical_path,notes
+BAD-FORMAT-001,Test Coupler,Structure,1.0,Not started,,,,Not ordered,,,,,No,Extra field,unexpected value
+BAD-FORMAT-002,Open quoted note,Structure,1.0,Not started,,,,Not ordered,,,,,No,"This quote is never closed

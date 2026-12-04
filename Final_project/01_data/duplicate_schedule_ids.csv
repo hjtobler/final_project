@@ -1,0 +1,4 @@
+schedule_id,material_name,construction_phase,lead_time_months,submittal_status,submittal_obtain_by_date,submittal_due_date,submittal_submitted_date,procurement_status,order_date,architect_approval_date,planned_on_site_date,actual_on_site_date,critical_path,notes
+BETA-001,Duplicate of beta record,Electrical,1.0,Not started,,,,Not ordered,,,,,No,Conflicts with beta_procurement.csv.
+DUP-001,First duplicate row,Mechanical,1.0,Not started,,,,Not ordered,,,,,No,First occurrence in this file.
+DUP-001,Second duplicate row,Mechanical,1.0,Not started,,,,Not ordered,,,,,No,Repeated schedule_id in this file.

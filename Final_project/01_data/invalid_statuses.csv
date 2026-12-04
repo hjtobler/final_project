@@ -1,0 +1,3 @@
+schedule_id,material_name,construction_phase,lead_time_months,submittal_status,submittal_obtain_by_date,submittal_due_date,submittal_submitted_date,procurement_status,order_date,architect_approval_date,planned_on_site_date,actual_on_site_date,critical_path,notes
+BAD-STATUS-001,Test Valve,Plumbing,1.0,Awaiting review,,,,Not ordered,,,,,No,Unsupported submittal status.
+BAD-STATUS-002,Test Damper,Mechanical,1.0,Not started,,,,Waiting on vendor,,,,,No,Unsupported procurement status.
