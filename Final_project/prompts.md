@@ -1,0 +1,133 @@
+# Prompts
+
+## 2026-12-01 14:16
+- **Who:** hjtobler
+- **What they asked:** Add the two requested collaboration logging and commit rules to the top-level `AGENTS.md`, then commit without building anything else.
+- **What changed:** Added both rules to `AGENTS.md` and recorded this request in the student's prompt log.
+- **Worked:** Yes; committed as `1b18c4a`.
+
+## 2026-12-01 14:20
+- **Who:** hjtobler
+- **What they asked:** Ensure changes are pushed after they are committed so collaborators have the latest version.
+- **What changed:** Confirmed the previous project commits were already pushed; recorded this follow-up in the student's prompt log.
+- **Worked:** Yes; this follow-up will be committed and pushed.
+
+## 2026-12-01 14:33
+- **Who:** hjtobler
+- **What they asked:** Do I have an auto commit set up?
+- **What changed:** Checked Git configuration and hooks; no automatic commit mechanism is configured.
+- **Worked:** Yes; confirmed that commits must currently be made manually.
+
+## 2026-12-01 14:35
+- **Who:** hjtobler
+- **What they asked:** Set up automatic commits so I don't have to press commit after changes.
+- **What changed:** Added a VS Code folder-open task and a watcher that commits workspace changes after 15 seconds without file activity.
+- **Worked:** Yes; validated the task configuration, watcher syntax, and automatic commit behavior in a temporary Git repository.
+
+## 2026-12-03 13:02
+- **Who:** hjtobler
+- **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
+- **What changed:** Fetched and pulled `origin/main`; it was already up to date at `291e26b`. Recorded the request in the student's prompt log.
+- **Worked:** Yes; confirmed the local and remote `main` branches point to the same commit, with no newer teammate changes.
+
+## 2026-12-03 13:21
+- **Who:** LandonC-26
+- **What they asked:** Read the current spec purpose, identify what details are needed for a brief spec, then write it after clarification.
+- **What changed:** Reviewed the draft and asked focused questions about users, procurement fields, status rules, schedule logic, and data handling. Left the existing uncommitted `spec.md` draft untouched pending answers.
+- **Worked:** In progress; awaiting clarification before drafting the brief spec section.
+
+## 2026-12-03 13:34
+- **Who:** LandonC-26
+- **What they asked:** Clarified the audience, coordination goal, procurement fields, hot/long-lead/due rules, and schedule inputs; asked for the data-handling question to be explained and repeated.
+- **What changed:** Recorded the requirements and asked a focused follow-up about float/critical-path calculation and data saving, sharing, and import/export.
+- **Worked:** In progress; awaiting these final decisions before writing the brief spec section.
+
+## 2026-12-03 13:35
+- **Who:** LandonC-26
+- **What they asked:** Confirmed the app should calculate critical path and float from entered milestones and predecessor relationships, use sample data without persistence, and support CSV import/export.
+- **What changed:** Rewrote `spec.md` as a concise first-version specification covering users, pages, records, schedule flags, data handling, and deferred details.
+- **Worked:** Yes; the brief now reflects the answers and marks unresolved implementation details for later elaboration.
+
+## 2026-12-03 13:40
+- **Who:** LandonC-26
+- **What they asked:** Use the active collaborator's GitHub username in the `Who` field of `prompts.md`, changing it for each collaborator.
+- **What changed:** Clarified the username rule in `AGENTS.md` and created this collaborator's individual prompt log.
+- **Worked:** Yes; future entries now use the active collaborator's GitHub username rather than a fixed repository-owner name.
+
+## 2026-12-03 13:45
+- **Who:** LandonC-26
+- **What they asked:** Commit these changes and push them to GitHub.
+- **What changed:** Committed the pending `spec.md` edits clarifying the overview's submittal schedule and that the app uses imported schedules, then pushed to GitHub.
+- **Worked:** Yes; the changes were pushed to `main`.
+
+## 2026-12-03 14:01
+- **Who:** ethan-tid
+- **What they asked:** i like these suggestions. apply them to the spec
+- **What changed:** Expanded `spec.md` into a presentation-ready desktop web-app specification covering the procurement log, separate statuses, manual critical-path flags, local saving and backup, CSV rules, page behavior, and acceptance checks. Recorded this prompt in the individual prompt log.
+- **Worked:** Yes; the spec now defines the agreed first-version behavior and validation expectations.
+
+## 2026-12-03 14:10
+- **Who:** ethan-tid
+- **What they asked:** Can you fix it so that the contributers can collaborate
+- **What changed:** Checked repository authentication options after the push was rejected; confirmed the repo uses HTTPS with macOS Keychain, GitHub CLI is not installed, and SSH host authentication is not configured. Asked whether the request was about GitHub or app data sharing.
+- **Worked:** In progress; clarified that the goal is GitHub collaboration.
+
+## 2026-12-03 14:11
+- **Who:** ethan-tid
+- **What they asked:** github
+- **What changed:** Confirmed the request concerns GitHub pull/push access, not multi-user app storage.
+- **Worked:** In progress; local GitHub authentication needs to be refreshed.
+
+## 2026-12-03 14:12
+- **Who:** ethan-tid
+- **What they asked:** can i just try to sign in again
+- **What changed:** Confirmed that signing back into GitHub through VS Code is the appropriate next step before retrying the push.
+- **Worked:** Pending sign-in and push verification.
+
+## 2026-12-03 14:18
+- **Who:** ethan-tid
+- **What they asked:** Commit these changes and push them to GitHub.
+- **What changed:** Confirmed the branch was up to date, then retried pushing the existing commits. GitHub rejected the saved HTTPS credential again.
+- **Worked:** The changes are committed locally; push remains blocked until GitHub authentication is refreshed.
+
+## 2026-12-03 14:27
+- **Who:** ethan-tid
+- **What they asked:** Commit these changes and push them to GitHub.
+- **What changed:** Found a pending edit removing the Computer Use entries from `prompts.md` and asked whether to honor that exclusion or push all local commits.
+- **Worked:** In progress; awaiting clarification.
+
+## 2026-12-03 14:28
+- **Who:** ethan-tid
+- **What they asked:** push_all
+- **What changed:** Confirmed authorization to push all local commits, including the Computer Use request.
+- **Worked:** Yes; proceeding with the requested push.
+
+## 2026-12-03 14:29
+- **Who:** LandonC-26
+- **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
+- **What changed:** Fast-forwarded to the five latest commits, summarized the teammate's procurement-spec expansion and prompt-log updates, and restored the local validation/workflow/screen notes into the updated spec.
+- **Worked:** Yes; `main` was pulled to `a5fcddf` and the local spec additions were preserved.
+
+## 2026-12-03 14:33
+- **Who:** LandonC-26
+- **What they asked:** Elaborate the validation plan, team workflow plan, and app users/screens/structure sections after asking any necessary clarifying questions.
+- **What changed:** Reviewed the current spec and asked about stress-test capacity, failure handling, team workflow, manager permissions, and screen/data behavior. Left the spec unchanged pending answers.
+- **Worked:** In progress; awaiting clarification before updating the sections.
+
+## 2026-12-03 14:34
+- **Who:** LandonC-26
+- **What they asked:** Set a typical test load of about 50–100 records with a 250-record stress test; fix clear bugs and ask only when requirements or product direction are unclear; defer detailed workflow and screen-alignment choices; allow project managers and engineers to edit on the same device.
+- **What changed:** Expanded the three requested spec sections, updated directly related user/editor references, and marked unresolved performance, handoff, and layout details for later.
+- **Worked:** Yes; the sections now specify validation stages and capacity, a repeatable workflow, and the four screens/data flow while preserving deferred decisions.
+
+## 2026-12-03 14:50
+- **Who:** LandonC-26
+- **What they asked:** Add Inputs, Calculations, and Outputs sections to the spec, with calculations describing relationships between entry dates.
+- **What changed:** Added sections defining record inputs and controls, date/status comparisons and schedule placement, and the app's views, warnings, and exported files.
+- **Worked:** Yes; the date-derived rules are explicit and preserve the spec's boundary against automatic scheduling or critical-path calculations.
+
+## 2026-12-03 14:53
+- **Who:** LandonC-26
+- **What they asked:** Commit these changes and push them to GitHub.
+- **What changed:** Confirmed the branch was already up to date and there were no pending spec changes; recorded the request.
+- **Worked:** Yes; the request log was committed and pushed.
