@@ -1,4 +1,4 @@
 schedule_id,material_name,construction_phase,lead_time_months,submittal_status,submittal_obtain_by_date,submittal_due_date,submittal_submitted_date,procurement_status,order_date,architect_approval_date,planned_on_site_date,actual_on_site_date,critical_path,notes
-BAD-DATE-001,Test Pipe,Plumbing,1.0,Not started,12/10/2026,,,Not ordered,,,,,No,Date uses the wrong format.
-BAD-DATE-002,Test Duct,Mechanical,1.0,Not started,,2026-02-30,,Not ordered,,,,,No,Impossible calendar date.
-BAD-DATE-003,Test Cable,Electrical,1.0,Not started,,,,Not ordered,,,,2026-13-01,No,Month is outside the valid range.
+BAD-DATE-001,Test Pipe,Plumbing,1.0,Not started,2026-12-10,,,Not ordered,,,,,No,Date uses the wrong format.
+BAD-DATE-002,Test Duct,Mechanical,1.0,Not started,,2/30/2026,,Not ordered,,,,,No,Impossible calendar date.
+BAD-DATE-003,Test Cable,Electrical,1.0,Not started,,,,Not ordered,,,,13/1/2026,No,Month is outside the valid range.

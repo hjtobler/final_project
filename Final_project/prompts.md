@@ -161,3 +161,9 @@
 - **What they asked:** Put the expanded dataset in a separate file named `procurement`.
 - **What changed:** Created `01_data/procurement.csv` separately and kept the smaller `beta_procurement.csv` file untouched.
 - **Worked:** Yes; the new file contains 75 data records plus the documented header.
+
+## 2026-12-04 10:35
+- **Who:** LandonC-26
+- **What they asked:** Change the app and CSV dates to `M/D/YYYY`.
+- **What changed:** Updated the date-format requirement in `spec.md`, converted valid sample CSV dates, and adjusted the invalid-date fixture for the new format.
+- **Worked:** Partially; the spec and CSVs are updated, but `index.html` is still an empty shell with no app date controls to change.

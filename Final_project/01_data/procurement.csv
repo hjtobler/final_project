@@ -1,76 +1,76 @@
 schedule_id,material_name,construction_phase,lead_time_months,submittal_status,submittal_obtain_by_date,submittal_due_date,submittal_submitted_date,procurement_status,order_date,architect_approval_date,planned_on_site_date,actual_on_site_date,critical_path,notes
-APT-001,Survey control and layout points,Sitework,0.5,Not started,2026-12-07,2026-12-21,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-002,Temporary erosion-control measures,Sitework,0.5,In progress,2026-11-10,2026-11-24,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-003,Construction fencing and access gates,Sitework,0.5,Submitted,2026-07-27,2026-08-10,2026-08-06,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-004,Underground sanitary sewer piping and manholes,Site utilities,1.5,Approved,2026-10-21,2026-11-04,2026-10-31,Not ordered,,2026-11-14,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-005,Storm drainage piping and inlets,Site utilities,1.5,Revise and resubmit,2026-09-15,2026-09-29,2026-09-25,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-006,Domestic water service and meter,Site utilities,1.5,Not required,,,,Ordered,2026-11-27,,2027-01-11,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-007,Fire water service and backflow assembly,Site utilities,2,Not started,2026-12-09,2026-12-23,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-008,Underground electrical duct bank and conduits,Site utilities,1.5,In progress,2026-11-12,2026-11-26,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-009,Natural gas service and regulator,Site utilities,1.5,Submitted,2026-07-29,2026-08-12,2026-08-08,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-010,Site concrete curbs and sidewalks,Sitework,1,Approved,2026-10-31,2026-11-14,2026-11-10,Ordered,2026-11-26,2026-11-24,2026-12-26,,No,Order released; forecast uses the listed lead time.
-APT-011,Asphalt paving,Sitework,1,Revise and resubmit,2026-09-16,2026-09-30,2026-09-26,Not ordered,,,,,No,Resubmittal required; procurement remains on hold.
-APT-012,Site lighting poles and fixtures,Site electrical,2,Not required,,,,In transit,2026-11-22,,2027-01-22,,No,In-transit sample; forecast uses the listed lead time.
-APT-013,Landscape irrigation and planting,Landscape,1,Not started,2026-12-11,2026-12-25,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-014,Foundation reinforcing steel,Structure,1,In progress,2026-11-14,2026-11-28,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-015,Foundation formwork system,Structure,0.5,Submitted,2026-07-31,2026-08-14,2026-08-10,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-016,Ready-mix concrete package,Structure,0.5,Approved,2026-10-27,2026-11-10,2026-11-06,In transit,2026-11-22,2026-11-20,2026-12-07,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-017,Post-tension cables and anchorages,Structure,1.5,Revise and resubmit,2026-09-17,2026-10-01,2026-09-27,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-018,Metal floor decking,Structure,2.5,Not required,,,,On site,2026-09-07,,2026-11-22,2026-11-22,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-019,Structural steel stair assemblies,Structure,3,Not started,2026-12-13,2026-12-27,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-020,Engineered wood roof trusses,Structure,3,In progress,2026-11-16,2026-11-30,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-021,CMU masonry units and accessories,Structure,1,Submitted,2026-08-02,2026-08-16,2026-08-12,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-022,Shear-wall and structural connectors,Structure,1.5,Approved,2026-09-10,2026-09-24,2026-09-20,On site,2026-10-06,2026-10-04,2026-11-21,2026-11-21,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-023,Apartment kitchen appliance package,Interiors,2.5,Revise and resubmit,2026-09-18,2026-10-02,2026-09-28,Not ordered,,,,,No,Resubmittal required; procurement remains on hold.
-APT-024,Aluminum windows,Building envelope,4.5,Not required,,,,Ordered,2026-11-24,,2027-04-08,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-025,Sliding glass patio doors,Building envelope,4,Not started,2026-12-15,2026-12-29,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-026,Lobby storefront framing and glazing,Building envelope,3,In progress,2026-11-18,2026-12-02,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-027,Fiber-cement exterior cladding,Building envelope,2.5,Submitted,2026-08-04,2026-08-18,2026-08-14,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-028,Brick veneer and anchors,Building envelope,2,Approved,2026-10-17,2026-10-31,2026-10-27,Not ordered,,2026-11-10,,,No,Fictional package for apartment-building test data.
-APT-029,Air and water-resistive barrier system,Building envelope,1,Revise and resubmit,2026-09-19,2026-10-03,2026-09-29,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-030,Rigid exterior insulation,Building envelope,1.5,Not required,,,,In transit,2026-11-22,,2027-01-06,,No,In-transit sample; forecast uses the listed lead time.
-APT-031,Low-slope roofing membrane,Roofing,2,Not started,2026-12-17,2026-12-31,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-032,Tapered roof insulation,Roofing,1.5,In progress,2026-11-20,2026-12-04,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-033,Sheet-metal flashings and coping,Roofing,1,Submitted,2026-08-06,2026-08-20,2026-08-16,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-034,Balcony guardrail assemblies,Building envelope,3,Approved,2026-10-31,2026-11-14,2026-11-10,Ordered,2026-11-26,2026-11-24,2027-02-26,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-035,Balcony waterproofing system,Building envelope,1.5,Revise and resubmit,2026-09-20,2026-10-04,2026-09-30,Not ordered,,,,,No,Resubmittal required; procurement remains on hold.
-APT-036,Firestopping and smoke sealants,Fire protection,1,Not required,,,,On site,2026-10-24,,2026-11-24,2026-11-23,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-037,Passenger elevator package,Vertical transportation,8,Not started,2026-12-19,2027-01-02,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-038,Apartment heat-pump and fan-coil units,HVAC,4,In progress,2026-11-22,2026-12-06,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-039,VRF outdoor units and branch controllers,HVAC,6,Submitted,2026-08-08,2026-08-22,2026-08-18,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-040,Heat-pump domestic hot-water plant,Mechanical and plumbing,4,Approved,2026-10-27,2026-11-10,2026-11-06,In transit,2026-11-22,2026-11-20,2027-03-22,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-041,Domestic hot-water storage tanks,Plumbing,3,Revise and resubmit,2026-09-21,2026-10-05,2026-10-01,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-042,Hydronic circulation pumps,HVAC,2.5,Not required,,,,Ordered,2026-11-25,,2027-02-09,,No,Order released; forecast uses the listed lead time.
-APT-043,DOAS and energy-recovery ventilators,HVAC,4,Not started,2026-12-21,2027-01-04,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-044,Garage ventilation and exhaust fans,HVAC,2,In progress,2026-11-24,2026-12-08,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-045,Galvanized HVAC ductwork,HVAC,1.5,Submitted,2026-08-10,2026-08-24,2026-08-20,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-046,Fire and smoke dampers,HVAC,2,Approved,2026-08-27,2026-09-10,2026-09-06,On site,2026-09-22,2026-09-20,2026-11-22,2026-11-21,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-047,Building automation and DDC controls,HVAC,2.5,Revise and resubmit,2026-09-22,2026-10-06,2026-10-02,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-048,HVAC grilles registers and diffusers,HVAC,1,Not required,,,,In transit,2026-11-22,,2026-12-22,,No,In-transit sample; forecast uses the listed lead time.
-APT-049,Refrigerant piping and branch components,HVAC,1,Not started,2026-12-23,2027-01-06,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-050,PEX domestic water piping,Plumbing,1,In progress,2026-11-26,2026-12-10,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-051,Sanitary waste and vent piping,Plumbing,1,Submitted,2026-08-12,2026-08-26,2026-08-22,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-052,Domestic water booster-pump assembly,Plumbing,3,Approved,2026-10-13,2026-10-27,2026-10-23,Not ordered,,2026-11-06,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-053,Sump and ejector pump assemblies,Plumbing,2,Revise and resubmit,2026-09-23,2026-10-07,2026-10-03,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-054,Backflow preventers and pressure-reducing valves,Plumbing,1.5,Not required,,,,On site,2026-10-06,,2026-11-21,2026-11-21,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-055,Apartment toilets lavatories and faucets,Plumbing,2,Not started,2026-12-25,2027-01-08,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-056,Shower and tub assemblies with mixing valves,Plumbing,2,In progress,2026-11-28,2026-12-12,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-057,Kitchen sinks and faucets,Plumbing,1.5,Submitted,2026-08-14,2026-08-28,2026-08-24,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-058,Domestic water submeters,Plumbing,2.5,Approved,2026-10-31,2026-11-14,2026-11-10,Ordered,2026-11-26,2026-11-24,2027-02-10,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-059,Fire sprinkler piping and fittings,Fire protection,1,Revise and resubmit,2026-09-24,2026-10-08,2026-10-04,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-060,Sprinkler heads and hose cabinets,Fire protection,1,Not required,,,,Ordered,2026-11-26,,2026-12-26,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-061,Fire pump and controller,Fire protection,4,Not started,2026-12-27,2027-01-10,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-062,Main electrical switchgear,Electrical,6,In progress,2026-11-30,2026-12-14,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-063,Apartment distribution panels and breakers,Electrical,4,Submitted,2026-08-16,2026-08-30,2026-08-26,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-064,Electrical transformers,Electrical,4,Approved,2026-10-27,2026-11-10,2026-11-06,In transit,2026-11-22,2026-11-20,2027-03-22,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-065,Standby generator and automatic transfer switch,Electrical,5,Revise and resubmit,2026-09-25,2026-10-09,2026-10-05,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-066,Electrical bus duct and risers,Electrical,3,Not required,,,,In transit,2026-11-22,,2027-02-22,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-067,Apartment lighting fixtures,Electrical,2.5,Not started,2026-12-29,2027-01-12,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-068,Emergency and exit lighting,Electrical,1.5,In progress,2026-12-02,2026-12-16,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-069,Fire alarm control panels and devices,Fire alarm,3,Submitted,2026-08-18,2026-09-01,2026-08-28,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-070,Access-control and intercom system,Low voltage,2.5,Approved,2026-08-13,2026-08-27,2026-08-23,On site,2026-09-08,2026-09-06,2026-11-23,2026-11-21,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-071,Data and telecommunications racks and cabling,Low voltage,1.5,Revise and resubmit,2026-09-26,2026-10-10,2026-10-06,Not ordered,,,,,No,Resubmittal required; procurement remains on hold.
-APT-072,Metal-stud framing and gypsum board,Interiors,1,Not required,,,,On site,2026-10-23,,2026-11-23,2026-11-22,No,Received sample package; actual arrival is recorded.
-APT-073,Apartment entry doors frames and hardware,Interiors,2.5,Not started,2026-12-31,2027-01-14,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
-APT-074,Kitchen cabinets vanities and countertops,Interiors,3,In progress,2026-12-02,2026-12-16,,Not ordered,,,,,No,Fictional package for apartment-building test data.
-APT-075,LVT carpet and tile flooring package,Interiors,1.5,Submitted,2026-08-20,2026-09-03,2026-08-30,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-001,Survey control and layout points,Sitework,0.5,Not started,12/7/2026,12/21/2026,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-002,Temporary erosion-control measures,Sitework,0.5,In progress,11/10/2026,11/24/2026,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-003,Construction fencing and access gates,Sitework,0.5,Submitted,7/27/2026,8/10/2026,8/6/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-004,Underground sanitary sewer piping and manholes,Site utilities,1.5,Approved,10/21/2026,11/4/2026,10/31/2026,Not ordered,,11/14/2026,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-005,Storm drainage piping and inlets,Site utilities,1.5,Revise and resubmit,9/15/2026,9/29/2026,9/25/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-006,Domestic water service and meter,Site utilities,1.5,Not required,,,,Ordered,11/27/2026,,1/11/2027,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-007,Fire water service and backflow assembly,Site utilities,2,Not started,12/9/2026,12/23/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-008,Underground electrical duct bank and conduits,Site utilities,1.5,In progress,11/12/2026,11/26/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-009,Natural gas service and regulator,Site utilities,1.5,Submitted,7/29/2026,8/12/2026,8/8/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-010,Site concrete curbs and sidewalks,Sitework,1,Approved,10/31/2026,11/14/2026,11/10/2026,Ordered,11/26/2026,11/24/2026,12/26/2026,,No,Order released; forecast uses the listed lead time.
+APT-011,Asphalt paving,Sitework,1,Revise and resubmit,9/16/2026,9/30/2026,9/26/2026,Not ordered,,,,,No,Resubmittal required; procurement remains on hold.
+APT-012,Site lighting poles and fixtures,Site electrical,2,Not required,,,,In transit,11/22/2026,,1/22/2027,,No,In-transit sample; forecast uses the listed lead time.
+APT-013,Landscape irrigation and planting,Landscape,1,Not started,12/11/2026,12/25/2026,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-014,Foundation reinforcing steel,Structure,1,In progress,11/14/2026,11/28/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-015,Foundation formwork system,Structure,0.5,Submitted,7/31/2026,8/14/2026,8/10/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-016,Ready-mix concrete package,Structure,0.5,Approved,10/27/2026,11/10/2026,11/6/2026,In transit,11/22/2026,11/20/2026,12/7/2026,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-017,Post-tension cables and anchorages,Structure,1.5,Revise and resubmit,9/17/2026,10/1/2026,9/27/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-018,Metal floor decking,Structure,2.5,Not required,,,,On site,9/7/2026,,11/22/2026,11/22/2026,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-019,Structural steel stair assemblies,Structure,3,Not started,12/13/2026,12/27/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-020,Engineered wood roof trusses,Structure,3,In progress,11/16/2026,11/30/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-021,CMU masonry units and accessories,Structure,1,Submitted,8/2/2026,8/16/2026,8/12/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-022,Shear-wall and structural connectors,Structure,1.5,Approved,9/10/2026,9/24/2026,9/20/2026,On site,10/6/2026,10/4/2026,11/21/2026,11/21/2026,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-023,Apartment kitchen appliance package,Interiors,2.5,Revise and resubmit,9/18/2026,10/2/2026,9/28/2026,Not ordered,,,,,No,Resubmittal required; procurement remains on hold.
+APT-024,Aluminum windows,Building envelope,4.5,Not required,,,,Ordered,11/24/2026,,4/8/2027,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-025,Sliding glass patio doors,Building envelope,4,Not started,12/15/2026,12/29/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-026,Lobby storefront framing and glazing,Building envelope,3,In progress,11/18/2026,12/2/2026,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-027,Fiber-cement exterior cladding,Building envelope,2.5,Submitted,8/4/2026,8/18/2026,8/14/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-028,Brick veneer and anchors,Building envelope,2,Approved,10/17/2026,10/31/2026,10/27/2026,Not ordered,,11/10/2026,,,No,Fictional package for apartment-building test data.
+APT-029,Air and water-resistive barrier system,Building envelope,1,Revise and resubmit,9/19/2026,10/3/2026,9/29/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-030,Rigid exterior insulation,Building envelope,1.5,Not required,,,,In transit,11/22/2026,,1/6/2027,,No,In-transit sample; forecast uses the listed lead time.
+APT-031,Low-slope roofing membrane,Roofing,2,Not started,12/17/2026,12/31/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-032,Tapered roof insulation,Roofing,1.5,In progress,11/20/2026,12/4/2026,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-033,Sheet-metal flashings and coping,Roofing,1,Submitted,8/6/2026,8/20/2026,8/16/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-034,Balcony guardrail assemblies,Building envelope,3,Approved,10/31/2026,11/14/2026,11/10/2026,Ordered,11/26/2026,11/24/2026,2/26/2027,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-035,Balcony waterproofing system,Building envelope,1.5,Revise and resubmit,9/20/2026,10/4/2026,9/30/2026,Not ordered,,,,,No,Resubmittal required; procurement remains on hold.
+APT-036,Firestopping and smoke sealants,Fire protection,1,Not required,,,,On site,10/24/2026,,11/24/2026,11/23/2026,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-037,Passenger elevator package,Vertical transportation,8,Not started,12/19/2026,1/2/2027,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-038,Apartment heat-pump and fan-coil units,HVAC,4,In progress,11/22/2026,12/6/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-039,VRF outdoor units and branch controllers,HVAC,6,Submitted,8/8/2026,8/22/2026,8/18/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-040,Heat-pump domestic hot-water plant,Mechanical and plumbing,4,Approved,10/27/2026,11/10/2026,11/6/2026,In transit,11/22/2026,11/20/2026,3/22/2027,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-041,Domestic hot-water storage tanks,Plumbing,3,Revise and resubmit,9/21/2026,10/5/2026,10/1/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-042,Hydronic circulation pumps,HVAC,2.5,Not required,,,,Ordered,11/25/2026,,2/9/2027,,No,Order released; forecast uses the listed lead time.
+APT-043,DOAS and energy-recovery ventilators,HVAC,4,Not started,12/21/2026,1/4/2027,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-044,Garage ventilation and exhaust fans,HVAC,2,In progress,11/24/2026,12/8/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-045,Galvanized HVAC ductwork,HVAC,1.5,Submitted,8/10/2026,8/24/2026,8/20/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-046,Fire and smoke dampers,HVAC,2,Approved,8/27/2026,9/10/2026,9/6/2026,On site,9/22/2026,9/20/2026,11/22/2026,11/21/2026,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-047,Building automation and DDC controls,HVAC,2.5,Revise and resubmit,9/22/2026,10/6/2026,10/2/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-048,HVAC grilles registers and diffusers,HVAC,1,Not required,,,,In transit,11/22/2026,,12/22/2026,,No,In-transit sample; forecast uses the listed lead time.
+APT-049,Refrigerant piping and branch components,HVAC,1,Not started,12/23/2026,1/6/2027,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-050,PEX domestic water piping,Plumbing,1,In progress,11/26/2026,12/10/2026,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-051,Sanitary waste and vent piping,Plumbing,1,Submitted,8/12/2026,8/26/2026,8/22/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-052,Domestic water booster-pump assembly,Plumbing,3,Approved,10/13/2026,10/27/2026,10/23/2026,Not ordered,,11/6/2026,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-053,Sump and ejector pump assemblies,Plumbing,2,Revise and resubmit,9/23/2026,10/7/2026,10/3/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-054,Backflow preventers and pressure-reducing valves,Plumbing,1.5,Not required,,,,On site,10/6/2026,,11/21/2026,11/21/2026,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-055,Apartment toilets lavatories and faucets,Plumbing,2,Not started,12/25/2026,1/8/2027,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-056,Shower and tub assemblies with mixing valves,Plumbing,2,In progress,11/28/2026,12/12/2026,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-057,Kitchen sinks and faucets,Plumbing,1.5,Submitted,8/14/2026,8/28/2026,8/24/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-058,Domestic water submeters,Plumbing,2.5,Approved,10/31/2026,11/14/2026,11/10/2026,Ordered,11/26/2026,11/24/2026,2/10/2027,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-059,Fire sprinkler piping and fittings,Fire protection,1,Revise and resubmit,9/24/2026,10/8/2026,10/4/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-060,Sprinkler heads and hose cabinets,Fire protection,1,Not required,,,,Ordered,11/26/2026,,12/26/2026,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-061,Fire pump and controller,Fire protection,4,Not started,12/27/2026,1/10/2027,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-062,Main electrical switchgear,Electrical,6,In progress,11/30/2026,12/14/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-063,Apartment distribution panels and breakers,Electrical,4,Submitted,8/16/2026,8/30/2026,8/26/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-064,Electrical transformers,Electrical,4,Approved,10/27/2026,11/10/2026,11/6/2026,In transit,11/22/2026,11/20/2026,3/22/2027,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-065,Standby generator and automatic transfer switch,Electrical,5,Revise and resubmit,9/25/2026,10/9/2026,10/5/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-066,Electrical bus duct and risers,Electrical,3,Not required,,,,In transit,11/22/2026,,2/22/2027,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-067,Apartment lighting fixtures,Electrical,2.5,Not started,12/29/2026,1/12/2027,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-068,Emergency and exit lighting,Electrical,1.5,In progress,12/2/2026,12/16/2026,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-069,Fire alarm control panels and devices,Fire alarm,3,Submitted,8/18/2026,9/1/2026,8/28/2026,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-070,Access-control and intercom system,Low voltage,2.5,Approved,8/13/2026,8/27/2026,8/23/2026,On site,9/8/2026,9/6/2026,11/23/2026,11/21/2026,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-071,Data and telecommunications racks and cabling,Low voltage,1.5,Revise and resubmit,9/26/2026,10/10/2026,10/6/2026,Not ordered,,,,,No,Resubmittal required; procurement remains on hold.
+APT-072,Metal-stud framing and gypsum board,Interiors,1,Not required,,,,On site,10/23/2026,,11/23/2026,11/22/2026,No,Received sample package; actual arrival is recorded.
+APT-073,Apartment entry doors frames and hardware,Interiors,2.5,Not started,12/31/2026,1/14/2027,,Not ordered,,,,,Yes,Critical-path sample; confirm actual review dates and supplier lead time.
+APT-074,Kitchen cabinets vanities and countertops,Interiors,3,In progress,12/2/2026,12/16/2026,,Not ordered,,,,,No,Fictional package for apartment-building test data.
+APT-075,LVT carpet and tile flooring package,Interiors,1.5,Submitted,8/20/2026,9/3/2026,8/30/2026,Not ordered,,,,,No,Fictional package for apartment-building test data.

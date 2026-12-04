@@ -33,7 +33,7 @@ Each record uses these inputs:
 - **Submittal status:** dropdown with Not started, In progress, Submitted, Approved, Revise and resubmit, or Not required.
 - **Procurement status:** dropdown with Not ordered, Ordered, In transit, or On site.
 - **Critical-path flag:** Yes/No selection entered by the user.
-- **Dates:** date inputs for submittal obtain-by, submittal due, actual submitted, actual order, actual architect approval, planned on-site, and actual on-site dates. Dates are optional and use `YYYY-MM-DD`.
+- **Dates:** date inputs for submittal obtain-by, submittal due, actual submitted, actual order, actual architect approval, planned on-site, and actual on-site dates. Dates are optional and displayed and entered as `M/D/YYYY` (one- or two-digit month and day, four-digit year), independent of browser locale.
 - **Notes:** optional text.
 
 CSV import uses these same fields and validates required values, date formats, allowed status values, and duplicate schedule IDs before importing. The Data entry, saving, and CSV section defines import, export, backup, and restore behavior.
@@ -70,7 +70,7 @@ The app compares entered values and dates to produce flags and date-based views.
 - Save the current project in the browser so it remains available after closing and reopening the app in the same browser on the same device. Provide a downloadable and restorable JSON project backup.
 - Provide a downloadable CSV template and export records using the same CSV columns. CSV import/export is separate from the JSON project backup.
 - Use these CSV columns: `schedule_id`, `material_name`, `construction_phase`, `lead_time_months`, `submittal_status`, `submittal_obtain_by_date`, `submittal_due_date`, `submittal_submitted_date`, `procurement_status`, `order_date`, `architect_approval_date`, `planned_on_site_date`, `actual_on_site_date`, `critical_path`, and `notes`.
-- Schedule ID, material name, both status fields, lead time, and critical-path flag are required. Dates and notes may be blank. Dates use `YYYY-MM-DD`; lead time is a number of calendar months; critical path is `Yes` or `No`; status values must match the listed options.
+- Schedule ID, material name, both status fields, lead time, and critical-path flag are required. Dates and notes may be blank. Nonblank dates use `M/D/YYYY` in the app and CSV import/export and must be valid calendar dates. Lead time is a number of calendar months; critical path is `Yes` or `No`; status values must match the listed options.
 - Import adds records to the current project. Before importing, validate the file and show row-level errors. Do not silently skip invalid rows. Reject rows with missing or invalid required values, invalid dates, or schedule IDs duplicated in the file or current project. Show valid and rejected row counts, then import valid rows only after confirmation.
 - Deleting a record requires confirmation. Export the current records in the template's column format.
 

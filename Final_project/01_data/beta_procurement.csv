@@ -1,13 +1,13 @@
 schedule_id,material_name,construction_phase,lead_time_months,submittal_status,submittal_obtain_by_date,submittal_due_date,submittal_submitted_date,procurement_status,order_date,architect_approval_date,planned_on_site_date,actual_on_site_date,critical_path,notes
-BETA-001,Main Switchgear,Electrical rough-in,5.5,In progress,2026-12-08,2026-12-18,,Not ordered,,,,,Yes,Long-lead item with upcoming submittal milestones.
-BETA-002,Air Handling Unit,Mechanical rough-in,6.0,Approved,2026-05-04,2026-05-20,2026-05-18,Ordered,2026-06-10,2026-06-09,2026-12-10,,Yes,Six-month lead; order followed architect approval.
-BETA-003,Curtain Wall System,Building enclosure,6.0,Approved,2026-05-01,2026-05-15,2026-05-13,In transit,2026-06-08,2026-06-05,2026-12-08,,Yes,Approved before order; six-month delivery is due this month.
-BETA-004,Concrete Reinforcing Steel,Structure,2.0,Not started,2026-12-10,2026-12-17,,Not ordered,,,2027-03-17,,No,Two-month forecast assumes approval and order by January 17; no order placed yet.
-BETA-005,Standby Generator,Electrical,3.5,Approved,2026-02-02,2026-02-16,2026-02-13,On site,2026-03-04,2026-03-02,2026-06-19,2026-06-18,Yes,Actual delivery arrived one day before the planned date.
-BETA-006,Fire Doors and Frames,,0.5,Not required,,,,Ordered,2026-11-30,,2026-12-14,,No,Optional construction phase; two-week order-to-site forecast.
-BETA-007,Elevator Package,Vertical transportation,7.0,Revise and resubmit,2026-08-03,2026-08-17,2026-08-14,Not ordered,,,,,Yes,Procurement is on hold pending an approved resubmittal.
-BETA-008,Plumbing Fixtures,Plumbing,1.25,In progress,2026-11-24,2026-12-02,,Not ordered,,,,,No,Past submit-by date for overdue-submittal testing.
-BETA-009,Roofing Membrane,Rooftop,2.25,Submitted,2026-11-16,2026-11-30,2026-11-25,Not ordered,,,2027-02-18,,No,Forecast assumes approval and order by December 10; order is not yet placed.
-BETA-010,Fire Alarm Devices,Electrical,3.0,Approved,2026-07-01,2026-07-15,2026-07-13,Ordered,2026-08-04,2026-08-03,2026-11-04,,No,Three-month planned delivery date passed; actual arrival is not recorded.
-BETA-011,Acoustic Ceiling Tile,Interior finishes,1.0,Approved,2026-10-01,2026-10-15,2026-10-13,In transit,2026-11-14,2026-10-27,2026-12-14,,No,One-month transit period starts after submittal approval.
-BETA-012,Structural Steel Connections,Structure,3.0,Approved,2026-06-01,2026-06-15,2026-06-12,On site,2026-07-01,2026-06-29,2026-10-01,2026-09-29,No,Actual delivery arrived two days before the planned date.
+BETA-001,Main Switchgear,Electrical rough-in,5.5,In progress,12/8/2026,12/18/2026,,Not ordered,,,,,Yes,Long-lead item with upcoming submittal milestones.
+BETA-002,Air Handling Unit,Mechanical rough-in,6,Approved,5/4/2026,5/20/2026,5/18/2026,Ordered,6/10/2026,6/9/2026,12/10/2026,,Yes,Six-month lead; order followed architect approval.
+BETA-003,Curtain Wall System,Building enclosure,6,Approved,5/1/2026,5/15/2026,5/13/2026,In transit,6/8/2026,6/5/2026,12/8/2026,,Yes,Approved before order; six-month delivery is due this month.
+BETA-004,Concrete Reinforcing Steel,Structure,2,Not started,12/10/2026,12/17/2026,,Not ordered,,,3/17/2027,,No,Two-month forecast assumes approval and order by January 17; no order placed yet.
+BETA-005,Standby Generator,Electrical,3.5,Approved,2/2/2026,2/16/2026,2/13/2026,On site,3/4/2026,3/2/2026,6/19/2026,6/18/2026,Yes,Actual delivery arrived one day before the planned date.
+BETA-006,Fire Doors and Frames,,0.5,Not required,,,,Ordered,11/30/2026,,12/14/2026,,No,Optional construction phase; two-week order-to-site forecast.
+BETA-007,Elevator Package,Vertical transportation,7,Revise and resubmit,8/3/2026,8/17/2026,8/14/2026,Not ordered,,,,,Yes,Procurement is on hold pending an approved resubmittal.
+BETA-008,Plumbing Fixtures,Plumbing,1.25,In progress,11/24/2026,12/2/2026,,Not ordered,,,,,No,Past submit-by date for overdue-submittal testing.
+BETA-009,Roofing Membrane,Rooftop,2.25,Submitted,11/16/2026,11/30/2026,11/25/2026,Not ordered,,,2/18/2027,,No,Forecast assumes approval and order by December 10; order is not yet placed.
+BETA-010,Fire Alarm Devices,Electrical,3,Approved,7/1/2026,7/15/2026,7/13/2026,Ordered,8/4/2026,8/3/2026,11/4/2026,,No,Three-month planned delivery date passed; actual arrival is not recorded.
+BETA-011,Acoustic Ceiling Tile,Interior finishes,1,Approved,10/1/2026,10/15/2026,10/13/2026,In transit,11/14/2026,10/27/2026,12/14/2026,,No,One-month transit period starts after submittal approval.
+BETA-012,Structural Steel Connections,Structure,3,Approved,6/1/2026,6/15/2026,6/12/2026,On site,7/1/2026,6/29/2026,10/1/2026,9/29/2026,No,Actual delivery arrived two days before the planned date.
