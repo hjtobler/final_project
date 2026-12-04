@@ -167,3 +167,9 @@
 - **What they asked:** Change the app and CSV dates to `M/D/YYYY`.
 - **What changed:** Updated the date-format requirement in `spec.md`, converted valid sample CSV dates, and adjusted the invalid-date fixture for the new format.
 - **Worked:** Partially; the spec and CSVs are updated, but `index.html` is still an empty shell with no app date controls to change.
+
+## 2026-12-04 10:43
+- **Who:** LandonC-26
+- **What they asked:** Commit these changes and push them to GitHub.
+- **What changed:** Confirmed the CSV and specification changes were already committed and pushed as `bb7245e`; logged this request and pushed the log update.
+- **Worked:** Yes; the repository was up to date and the request log update was pushed.
