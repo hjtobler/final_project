@@ -107,3 +107,10 @@
 
 **Summary of response:** Pulled `origin/main`; Git reported it was already up to date, so no remote project changes were added.
 **Files changed:** `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-03 18:00 (local time)
+**Prompt:**
+> why isnt it pulling my teammates changes? I know theyve done work
+
+**Summary of response:** Fetched GitHub and confirmed teammates' changes are present under the remote `Final_project/` subfolder, while the top-level project files in this workspace are untracked and therefore not updated by pull. GitHub currently exposes only the `main` branch.
+**Files changed:** `prompts.md`, `prompt-logs/hjtobler.md`
