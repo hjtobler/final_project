@@ -53,3 +53,9 @@
 - **What they asked:** Split actual web-app development into nine specific phases, assigning phases 1–3 to Jack, 4–6 to Ethan, and 7–9 to Landon.
 - **What changed:** Added an ordered, owner-assigned implementation plan with phase deliverables and completion checks to the current spec.
 - **Worked:** Yes; the plan maps the existing app requirements into nine sequential phases.
+
+## 2026-12-03 18:06
+- **Who:** hjtobler
+- **What they asked:** Keep the phase names associated with the tasks originally assigned to each person.
+- **What changed:** Reviewed the original task assignments and requested clarification on reconciling those roles with the nine-phase ownership split.
+- **Worked:** Pending clarification; no phase assignments changed yet.

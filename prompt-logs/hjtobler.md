@@ -121,3 +121,10 @@
 
 **Summary of response:** Added a sequential nine-phase web-app implementation plan to the current specification, with the requested owner split and concrete deliverables and completion checks for each phase.
 **Files changed:** `Final_project/spec.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-03 18:06 (local time)
+**Prompt:**
+> wait keep the names assosciated with the original tasks indicated
+
+**Summary of response:** Reviewed the original task assignments in the spec and requested clarification on how to preserve them alongside the specified nine-phase owner split. No phase assignments were changed pending that clarification.
+**Files changed:** `prompts.md`, `prompt-logs/hjtobler.md`
