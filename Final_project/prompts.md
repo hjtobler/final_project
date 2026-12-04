@@ -149,3 +149,15 @@
 - **What they asked:** Research realistic submittal-log dates and ensure the beta dates are accurate and chronological, especially that submittals are not submitted before they are obtained.
 - **What changed:** Reviewed AIA and USACE submittal sequencing guidance, corrected beta milestone order and lead-time alignment, and documented the synthetic-date assumptions and sources in `01_data/README.md`.
 - **Worked:** Yes; chronology, status/date consistency, and order-to-site lead-time checks passed.
+
+## 2026-12-04 10:28
+- **Who:** LandonC-26
+- **What they asked:** Expand the sample to 75 rows with realistic materials for a residential or commercial apartment build.
+- **What changed:** Prepared 75 fictional apartment-construction procurement records with valid fields, statuses, and milestone dates.
+- **Worked:** Yes; the 75-record dataset passed schema, uniqueness, chronology, and lead-time checks.
+
+## 2026-12-04 10:29
+- **Who:** LandonC-26
+- **What they asked:** Put the expanded dataset in a separate file named `procurement`.
+- **What changed:** Created `01_data/procurement.csv` separately and kept the smaller `beta_procurement.csv` file untouched.
+- **Worked:** Yes; the new file contains 75 data records plus the documented header.

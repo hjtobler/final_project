@@ -91,3 +91,17 @@
 
 **Summary of response:** Researched AIA and USACE guidance for coordinated submittal review, approval, procurement, and delivery sequences. Corrected the beta dates so obtain-by precedes submission, approval precedes order, and lead-time estimates align with populated order-to-site intervals; documented that the dates remain illustrative rather than supplier-quoted.
 **Files changed:** `Final_project/01_data/beta_procurement.csv`, `Final_project/01_data/README.md`, `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
+
+## 2026-12-04 10:28 (local time)
+**Prompt:**
+> Great i like this now make it 75 rows, instead of 13. have them be realistic items that would be seen on a residential or commercial apartment build.
+
+**Summary of response:** Created a 75-record synthetic apartment-construction procurement dataset with realistic material packages and chronological submittal and procurement dates.
+**Files changed:** `Final_project/01_data/procurement.csv`, `Final_project/01_data/README.md`, `Final_project/01_data/duplicate_schedule_ids.csv`, `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
+
+## 2026-12-04 10:29 (local time)
+**Prompt:**
+> also have this be a seperate file that is called procurement
+
+**Summary of response:** Saved the expanded data as the separate `procurement.csv` file and left the smaller beta dataset unchanged.
+**Files changed:** `Final_project/01_data/procurement.csv`, `Final_project/01_data/README.md`, `Final_project/01_data/duplicate_schedule_ids.csv`, `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
