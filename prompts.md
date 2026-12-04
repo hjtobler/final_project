@@ -77,3 +77,9 @@
 - **What they asked:** Complete phase 1.
 - **What changed:** Created the navigation/data-flow planning note, mapped each page's inputs and outputs, documented dependencies and acceptance checks, and linked the plan from the spec.
 - **Worked:** Planning deliverables are complete; Ethan and Landon still need to confirm the proposed plan.
+
+## 2026-12-03 18:23
+- **Who:** hjtobler
+- **What they asked:** Commit these changes and push them to GitHub.
+- **What changed:** Pushed the committed Phase 1 planning deliverables to GitHub `main`; recorded this request for the prompt log.
+- **Worked:** Yes; the push advanced `main` to `f17b9bd`.
