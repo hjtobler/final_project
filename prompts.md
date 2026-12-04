@@ -23,3 +23,15 @@
 - **What they asked:** Set up automatic commits so I don't have to press commit after changes.
 - **What changed:** Added a VS Code folder-open task and a watcher that commits workspace changes after 15 seconds without file activity.
 - **Worked:** Yes; validated the task configuration, watcher syntax, and automatic commit behavior in a temporary Git repository.
+
+## 2026-12-03 17:51
+- **Who:** hjtobler
+- **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
+- **What changed:** Added the GitHub remote and merged its latest `main` branch while preserving local root files. Recorded the request in the student's prompt log.
+- **Worked:** Yes; fetched and merged remote commit `fc8f720` (merge commit `632a8ef`).
+
+## 2026-12-03 17:51
+- **Who:** hjtobler
+- **What they asked:** Confirmed the configured student identity as `hjtobler; hjtobler@byu.edu`.
+- **What changed:** Used the confirmed identity to maintain the correct individual prompt log.
+- **Worked:** Yes; it matches the configured Git identity.
