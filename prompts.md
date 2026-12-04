@@ -47,3 +47,9 @@
 - **What they asked:** Why teammates' changes were not appearing after pulling.
 - **What changed:** Fetched GitHub and traced the mismatch to the remote project's files being nested under `Final_project/`, while the local top-level project files are untracked.
 - **Worked:** Yes; confirmed the updated specification and project files are present in the nested folder, and that GitHub currently has only the `main` branch.
+
+## 2026-12-03 18:04
+- **Who:** hjtobler
+- **What they asked:** Split actual web-app development into nine specific phases, assigning phases 1–3 to Jack, 4–6 to Ethan, and 7–9 to Landon.
+- **What changed:** Added an ordered, owner-assigned implementation plan with phase deliverables and completion checks to the current spec.
+- **Worked:** Yes; the plan maps the existing app requirements into nine sequential phases.

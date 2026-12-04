@@ -104,14 +104,24 @@ Fix clear defects and rerun the affected tests. Ask the user for direction only 
 - Ethan elaborated on the spec for implementation.
 - Landon and Jack added the validation and team workflow plans.
 - Landon wrote the initial app users, screens, and structure section.
-- Jack plans the phases of building the app
-- Landon create the beta csv files that the app will use
-- Ethan construct the phases of the app
-- jack and Landon will test and polish the app for its function and looks.
-- Ethan will give it a final look and submit the app.
+- The initial plan assigned build-phase planning to Jack, beta CSV preparation to Landon, app construction and final review to Ethan, and testing and polish to Jack and Landon.
+
+### Nine-phase implementation plan
+
+Complete the phases in order. Each phase ends with its stated check passing before the next phase begins. Build the app in `index.html` and keep all screens connected to the same procurement log.
+
+1. **Jack — Data model and persistence:** Define the procurement record fields and allowed status values from this spec; implement first-launch sample records and browser save/load on the same device. **Done when** records survive closing and reopening the app, and required fields and status values are represented consistently.
+2. **Jack — Procurement log and record editing:** Build the log with add, edit, delete-with-confirmation, search, sort, and filter. Validate required fields, unique schedule IDs, nonnegative lead time, valid dates, and status values; show status/date warnings without changing user entries. **Done when** creating, editing, deleting, and reloading records passes the related acceptance checks.
+3. **Jack — CSV and JSON data workflows:** Implement the CSV template, import, and export, plus separate JSON backup and restore. Validate imported rows and duplicate IDs, report row-level errors and valid/rejected counts, and require confirmation before adding valid rows. **Done when** valid rows import, invalid rows are reported without silent loss, exports match the template, and a backup restores the project.
+4. **Ethan — App navigation and overview:** Build navigation for the overview, both schedule pages, and procurement log. Add the hot-item, submittal due/overdue, and long-lead summaries, the next-14-calendar-day submittal look-ahead, and the critical-path summary; link each summary to matching log records. **Done when** overview counts and links reflect the current log.
+5. **Ethan — Three-month procurement schedule:** Build the Gantt-style procurement view using entered order, architect-approval, and on-site dates. Show the next three calendar months, compress weekends visually while keeping them visible, and do not infer durations or dates. **Done when** each dated milestone appears in the correct time position and the view updates after a log edit.
+6. **Ethan — Critical-path view and screen integration:** Build the three-month critical-path look-ahead using only records manually marked Yes, displaying their relevant dates and statuses. Connect all screens to the same current log and ensure log changes update summaries and schedules. **Done when** manually changing a record's critical-path flag or dates updates the relevant views without calculating float or critical-path membership.
+7. **Landon — Beta data and test fixtures:** Prepare representative first-launch records and CSV fixtures in `01_data/`, covering the allowed statuses, critical-path choices, long-lead items, date states, and valid and invalid import cases. **Done when** the fixtures exercise the required app behaviors and valid CSV files follow the documented column format.
+8. **Landon — End-to-end validation and defect triage:** Run the acceptance, invalid-input, regression, and capacity checks in this spec, including save/reload, CSV and JSON workflows, linked views, and up to 250 records. Record results in `02_validation/`; route feature defects to the phase owner and verify each fix. **Done when** required checks pass and no records are lost or silently discarded.
+9. **Landon — Final polish and release handoff:** Apply consistent desktop presentation polish across all screens, verify labels and empty/error states, and run a final end-to-end smoke check from first launch through data entry, schedule review, export, and backup restore. Confirm the GitHub Pages entry point and hand off the completed validation results. **Done when** the final smoke check passes and the release matches the scope and limitations in this spec.
 
 ### Workflow for future changes
-Pull the latest project changes before starting. Update the spec when a requirement changes, implement the agreed change, and run the relevant acceptance and validation checks. Review the result, then commit and push changes that pass validation. Assignment of ongoing feature ownership and detailed handoff responsibilities is deferred for the team to decide.
+Pull the latest project changes before starting. Update the spec when a requirement changes, implement the agreed change, and run the relevant acceptance and validation checks. Review the result, then commit and push changes that pass validation. The nine-phase plan assigns ownership for this build; ownership of later feature work remains for the team to decide.
 
 ## App Users, Screens, & Structure
 

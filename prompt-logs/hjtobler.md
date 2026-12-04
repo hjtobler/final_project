@@ -114,3 +114,10 @@
 
 **Summary of response:** Fetched GitHub and confirmed teammates' changes are present under the remote `Final_project/` subfolder, while the top-level project files in this workspace are untracked and therefore not updated by pull. GitHub currently exposes only the `main` branch.
 **Files changed:** `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-03 18:04 (local time)
+**Prompt:**
+> Based on our current spec book, phase out the actual building of our web app into 9 phases, 1-3 being for jack, 4-6 bieng for ethan, and 7-9 being for landon. Make the phasing specific.
+
+**Summary of response:** Added a sequential nine-phase web-app implementation plan to the current specification, with the requested owner split and concrete deliverables and completion checks for each phase.
+**Files changed:** `Final_project/spec.md`, `prompts.md`, `prompt-logs/hjtobler.md`
