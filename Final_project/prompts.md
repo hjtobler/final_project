@@ -137,3 +137,9 @@
 - **What they asked:** Create synthetic CSV files for the app using the data-entry requirements in `spec.md`; asked what additional information was needed.
 - **What changed:** Added a 12-row synthetic beta CSV and separate invalid-import fixtures for required fields, statuses, dates, duplicate IDs, and malformed CSV. Documented the files and their intended use in `01_data/README.md`.
 - **Worked:** Yes; the valid dataset passed schema checks, and the invalid fixtures passed header, row-width, and malformed-CSV checks.
+
+## 2026-12-04 10:13
+- **Who:** LandonC-26
+- **What they asked:** Open the CSV file in VS Code.
+- **What changed:** Opened `01_data/beta_procurement.csv` in VS Code.
+- **Worked:** Yes; VS Code accepted the file-open command.
