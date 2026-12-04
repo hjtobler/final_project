@@ -65,3 +65,9 @@
 - **What they asked:** Create a 9- or 3-phase website build plan, split evenly among the three collaborators and aligned with the later project-history assignments.
 - **What changed:** Added nine sequential phases with three phases per collaborator, preserving Jack's planning and integration role, Landon's beta CSV and testing role, and Ethan's construction and submission role.
 - **Worked:** Yes; the plan includes phase deliverables and completion checks.
+
+## 2026-12-03 18:15
+- **Who:** hjtobler
+- **What they asked:** Check whether phase 1 is complete.
+- **What changed:** Compared phase 1's completion criteria with the spec and planning folder; identified the remaining planning and agreement steps.
+- **Worked:** Yes; phase 1 is not fully complete yet.
