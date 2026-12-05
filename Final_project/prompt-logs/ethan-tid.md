@@ -60,3 +60,17 @@
 
 **Summary of response:** Confirmed authorization to push all local commits, including the Computer Use request.
 **Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/ethan-tid.md`
+
+## 2026-12-05 10:05 (local time)
+**Prompt:**
+> use the spec to build the app
+
+**Summary of response:** Implemented the procurement web app from the current specification, including the dashboard, procurement log, schedule and critical-path views, record editing, CSV import/export, browser-local storage, and JSON backup/restore. Validated the main workflows in a desktop browser and recorded the results.
+**Files changed:** `Final_project/index.html`, `Final_project/app.js`, `Final_project/styles.css`, `Final_project/02_validation/README.md`, `Final_project/prompts.md`, `Final_project/prompt-logs/ethan-tid.md`
+
+## 2026-12-05 10:05 (local time)
+**Prompt:**
+> ethan-tid
+
+**Summary of response:** Confirmed the GitHub username to use for required prompt logging.
+**Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/ethan-tid.md`

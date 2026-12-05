@@ -3,8 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project</title>
+  <meta name="theme-color" content="#122a43">
+  <title>Procurement Overview</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-view="overview" aria-label="Procurement Overview home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-copy">
+          <strong>Procurement Overview</strong>
+          <small>Project controls</small>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="project-chip"><span class="status-dot"></span> Local project</span>
+        <span id="save-status" class="save-status" aria-live="polite">Saved in this browser</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Main navigation">
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="primary-nav">
+          <button type="button" class="nav-item active" data-view="overview">
+            <span class="nav-icon" aria-hidden="true">◫</span><span>Overview</span>
+          </button>
+          <button type="button" class="nav-item" data-view="schedule">
+            <span class="nav-icon" aria-hidden="true">▥</span><span>Procurement schedule</span>
+          </button>
+          <button type="button" class="nav-item" data-view="critical">
+            <span class="nav-icon" aria-hidden="true">◆</span><span>Critical path</span>
+          </button>
+          <button type="button" class="nav-item" data-view="log">
+            <span class="nav-icon" aria-hidden="true">▤</span><span>Procurement log</span>
+          </button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p>Changes are saved in this browser. Use a project backup to move data to another device.</p>
+        </div>
+        <div class="sidebar-footer">
+          <span class="avatar" aria-hidden="true">PE</span>
+          <span><strong>Project engineer</strong><small>Project editor</small></span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="page-top">
+          <div>
+            <p class="eyebrow">PROJECT CONTROLS</p>
+            <h1 id="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">A clear view of procurement status and upcoming submittals.</p>
+          </div>
+          <div class="global-actions" aria-label="Project actions">
+            <button type="button" class="button button-secondary" data-action="import-csv">
+              <span aria-hidden="true">↑</span> Import CSV
+            </button>
+            <button type="button" class="button button-primary" data-action="add-record">
+              <span aria-hidden="true">＋</span> Add record
+            </button>
+            <div class="more-actions">
+              <button type="button" class="button button-icon" aria-label="More project actions" aria-haspopup="true" aria-expanded="false" id="more-actions-button">•••</button>
+              <div class="more-menu" id="more-actions-menu" hidden>
+                <button type="button" data-action="export-csv">Download CSV</button>
+                <button type="button" data-action="download-template">Download CSV template</button>
+                <button type="button" data-action="backup-json">Download project backup</button>
+                <button type="button" data-action="restore-json">Restore project backup</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="app-alert" class="app-alert" role="alert" hidden></div>
+        <section id="page-content" aria-live="polite" aria-busy="false"></section>
+      </main>
+    </div>
+  </div>
+
+  <input id="csv-file-input" type="file" accept=".csv,text/csv" hidden>
+  <input id="json-file-input" type="file" accept=".json,application/json" hidden>
+
+  <dialog id="record-dialog" class="dialog dialog-record" aria-labelledby="record-dialog-title">
+    <form id="record-form" novalidate>
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">PROCUREMENT LOG</p>
+          <h2 id="record-dialog-title">Add procurement record</h2>
+        </div>
+        <button type="button" class="dialog-close" data-action="close-record-dialog" aria-label="Close dialog">×</button>
+      </div>
+      <p class="dialog-intro">Enter the current status and milestone dates. Critical-path status is assigned manually.</p>
+      <div id="record-form-error" class="form-error" role="alert" hidden></div>
+      <div class="form-grid">
+        <label class="field">
+          <span>Schedule ID <b>Required</b></span>
+          <input name="schedule_id" required maxlength="80" autocomplete="off" placeholder="e.g. MECH-001">
+        </label>
+        <label class="field">
+          <span>Material name <b>Required</b></span>
+          <input name="material_name" required maxlength="160" autocomplete="off" placeholder="Material or equipment">
+        </label>
+        <label class="field">
+          <span>Construction phase</span>
+          <input name="construction_phase" maxlength="120" autocomplete="off" placeholder="e.g. Mechanical rough-in">
+        </label>
+        <label class="field">
+          <span>Lead time <b>Required</b></span>
+          <span class="input-unit">
+            <input name="lead_time_months" type="number" min="0" step="any" required inputmode="decimal" placeholder="0">
+            <span>calendar months</span>
+          </span>
+        </label>
+        <label class="field">
+          <span>Submittal status <b>Required</b></span>
+          <select name="submittal_status" required></select>
+        </label>
+        <label class="field">
+          <span>Procurement status <b>Required</b></span>
+          <select name="procurement_status" required></select>
+        </label>
+        <label class="field">
+          <span>Critical path? <b>Required</b></span>
+          <select name="critical_path" required>
+            <option value="">Select</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </label>
+        <div class="field field-spacer" aria-hidden="true"></div>
+        <label class="field">
+          <span>Submittal obtain-by date</span>
+          <input name="submittal_obtain_by_date" inputmode="numeric" placeholder="M/D/YYYY" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Submittal due date</span>
+          <input name="submittal_due_date" inputmode="numeric" placeholder="M/D/YYYY" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Actual submitted date</span>
+          <input name="submittal_submitted_date" inputmode="numeric" placeholder="M/D/YYYY" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Actual order date</span>
+          <input name="order_date" inputmode="numeric" placeholder="M/D/YYYY" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Actual architect approval date</span>
+          <input name="architect_approval_date" inputmode="numeric" placeholder="M/D/YYYY" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Planned on-site date</span>
+          <input name="planned_on_site_date" inputmode="numeric" placeholder="M/D/YYYY" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Actual on-site date</span>
+          <input name="actual_on_site_date" inputmode="numeric" placeholder="M/D/YYYY" autocomplete="off">
+        </label>
+        <label class="field field-wide">
+          <span>Notes</span>
+          <textarea name="notes" rows="3" maxlength="1200" placeholder="Add relevant procurement notes"></textarea>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="close-record-dialog">Cancel</button>
+        <button type="submit" class="button button-primary">Save record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="import-dialog" class="dialog dialog-import" aria-labelledby="import-dialog-title">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow">CSV IMPORT</p>
+        <h2 id="import-dialog-title">Review import</h2>
+      </div>
+      <button type="button" class="dialog-close" data-action="close-import-dialog" aria-label="Close dialog">×</button>
+    </div>
+    <div id="import-summary" class="import-summary"></div>
+    <div id="import-errors" class="import-errors"></div>
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="close-import-dialog">Cancel</button>
+      <button type="button" id="confirm-import-button" class="button button-primary" data-action="confirm-import" disabled>Import valid records</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

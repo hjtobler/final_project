@@ -173,3 +173,15 @@
 - **What they asked:** Commit these changes and push them to GitHub.
 - **What changed:** Confirmed the CSV and specification changes were already committed and pushed as `bb7245e`; logged this request and pushed the log update.
 - **Worked:** Yes; the repository was up to date and the request log update was pushed.
+
+## 2026-12-05 10:05
+- **Who:** ethan-tid
+- **What they asked:** use the spec to build the app
+- **What changed:** Implemented the procurement web app from the current specification, including the dashboard, procurement log, schedule and critical-path views, record editing, CSV import/export, browser-local storage, and JSON backup/restore. Ran browser validation and recorded the results in `02_validation/README.md`.
+- **Worked:** Yes; the core workflows passed desktop-browser validation and the project is restored to its 12 seeded sample records.
+
+## 2026-12-05 10:05
+- **Who:** ethan-tid
+- **What they asked:** ethan-tid
+- **What changed:** Confirmed the GitHub username for the required prompt log.
+- **Worked:** Yes; the correct individual prompt-log file is being used.
