@@ -48,12 +48,14 @@ The app compares entered values and dates to produce flags and date-based views.
 - **Delivery timing:** when a planned on-site date is set, flag a record as delivery overdue if that date is before the current date and its actual on-site date is blank.
 - **Status/date validation:** compare milestone statuses with their associated actual dates and show a warning when they appear inconsistent. Warnings do not change the entered status or date.
 - **Timeline placement:** place each procurement milestone on the schedule using its entered date. The two-week view spans the next 14 calendar days; three-month views span the next three calendar months. Compress weekends visually but keep them visible. Do not infer milestone dates, task durations, or dependencies.
+- **Gantt row sizing:** use rows two-fifths the height of the previous 54 px timeline tracks (21.6 px) while keeping record labels legible.
+- **Active procurement range:** for records with an Ordered or In transit procurement status and both an order date and planned on-site date, show a red band from the entered order date through the entered planned on-site date in both three-month Gantt views. Clip the visible band to the timeline period; do not infer missing dates or task durations.
 
 ## Outputs
 
 - **Overview:** hot cost-item, submittal due/overdue, and long-lead summaries; a two-week submittal look-ahead; and a separate critical-path summary. Summary items link to the matching procurement-log records.
-- **Three-month procurement schedule:** a Gantt-style timeline with order, architect-approval, and on-site date markers.
-- **Three-month critical-path look-ahead:** a Gantt-style timeline showing records manually marked as critical path, with their dates and statuses.
+- **Three-month procurement schedule:** a Gantt-style timeline with order, architect-approval, and on-site date markers. Show active procurement in red from the entered order date through the entered planned on-site date.
+- **Three-month critical-path look-ahead:** a Gantt-style timeline showing records manually marked as critical path, with their dates and statuses. Show active procurement in red from the entered order date through the entered planned on-site date.
 - **Procurement log:** searchable, sortable, filterable records with controls to add, edit, and delete entries.
 - **Feedback and files:** status/date warnings, CSV import row errors and valid/rejected counts, downloadable CSV exports, and downloadable/restorable JSON backups.
 

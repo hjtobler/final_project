@@ -89,3 +89,9 @@
 - **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
 - **What changed:** Pulled `origin/main`; it was already up to date. Verified that no commits landed after the previous session.
 - **Worked:** Yes; there were no new teammate changes to pull.
+
+## 2026-12-05 18:07
+- **Who:** LandonC-26
+- **What they asked:** Make the Gantt chart rows two-fifths their current height and highlight active items red from start date to end date.
+- **What changed:** Reduced schedule row height and added clipped red active-procurement date bands to both Gantt views, with a matching legend and spec update.
+- **Worked:** Yes; targeted behavior checks and app smoke checks passed.

@@ -290,6 +290,7 @@ button.metric-card:hover { border-color: #b6cbd9; box-shadow: var(--shadow); }
 .legend-dot.planned { background: #2874bd; }
 .legend-dot.actual { background: #15917f; }
 .legend-dot.submittal { background: #6682a0; }
+.legend-range { width: 13px; height: 7px; display: inline-block; border: 1px solid #c23e3e; border-radius: 3px; background: #f5dada; }
 .timeline-panel { overflow: hidden; }
 .timeline-scroll { overflow-x: auto; padding: 4px 16px 16px; }
 .timeline-content { min-width: max-content; }
@@ -307,7 +308,7 @@ button.metric-card:hover { border-color: #b6cbd9; box-shadow: var(--shadow); }
 }
 .timeline-day.weekend { background: #f6f8fa; color: #a3acb7; }
 .timeline-day.week-start { border-left: 1px solid #d5dfe8; }
-.timeline-row { min-height: 54px; align-items: stretch; border-top: 1px solid #eef2f5; }
+.timeline-row { min-height: 21.6px; align-items: stretch; border-top: 1px solid #eef2f5; }
 .timeline-label {
   position: sticky;
   left: 0;
@@ -316,29 +317,30 @@ button.metric-card:hover { border-color: #b6cbd9; box-shadow: var(--shadow); }
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 6px 12px 6px 0;
+  padding: 0 12px 0 0;
   background: white;
 }
-.timeline-label-copy { min-width: 0; display: grid; gap: 3px; }
-.timeline-label-copy button { overflow: hidden; padding: 0; border: 0; background: transparent; color: #34495c; text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 700; }
-.timeline-label-copy small { overflow: hidden; color: #8a97a5; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; }
+.timeline-label-copy { min-width: 0; display: grid; gap: 0; }
+.timeline-label-copy button { overflow: hidden; padding: 0; border: 0; background: transparent; color: #34495c; text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; line-height: 11px; font-weight: 700; }
+.timeline-label-copy small { overflow: hidden; color: #8a97a5; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; line-height: 9px; }
 .timeline-track {
   position: relative;
   flex: 0 0 auto;
-  height: 54px;
+  height: 21.6px;
   background-image: linear-gradient(to right, #eef2f5 1px, transparent 1px);
   background-size: 20px 100%;
 }
 .timeline-track::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: var(--today-position); border-left: 1px dashed #c16b57; pointer-events: none; }
+.timeline-active-range { position: absolute; z-index: 1; top: 3px; bottom: 3px; border: 1px solid #c23e3e; border-radius: 3px; background: #f5dada; pointer-events: none; }
 .timeline-marker {
   position: absolute;
   z-index: 2;
-  top: calc(10px + var(--lane) * 10px);
-  width: 9px;
-  height: 9px;
+  top: calc(3px + var(--lane) * 9px);
+  width: 7px;
+  height: 7px;
   padding: 0;
   transform: translateX(-50%);
-  border: 2px solid white;
+  border: 1px solid white;
   border-radius: 50%;
   background: #2874bd;
   box-shadow: 0 0 0 1px #2874bd;

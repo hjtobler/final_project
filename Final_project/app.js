@@ -739,6 +739,15 @@ function getMilestones(record, criticalMode = false) {
   return milestones;
 }
 
+function getActiveProcurementRange(record) {
+  if (!["Ordered", "In transit"].includes(record.procurement_status) ||
+      !record.order_date || !record.planned_on_site_date ||
+      record.order_date > record.planned_on_site_date) {
+    return null;
+  }
+  return { start: record.order_date, end: record.planned_on_site_date };
+}
+
 function renderTimeline(records, criticalMode = false) {
   const range = currentRange();
   const dates = [];
@@ -749,9 +758,12 @@ function renderTimeline(records, criticalMode = false) {
   const dayWidths = dates.map(dayWidth);
   const totalWidth = dayWidths.reduce((sum, width) => sum + width, 0);
   const datePositions = new Map();
+  const dateBoundaries = new Map();
   let offset = 0;
   dates.forEach((date, index) => {
-    datePositions.set(dateToIso(date), offset + dayWidths[index] / 2);
+    const isoDate = dateToIso(date);
+    datePositions.set(isoDate, offset + dayWidths[index] / 2);
+    dateBoundaries.set(isoDate, { start: offset, end: offset + dayWidths[index] });
     offset += dayWidths[index];
   });
   const todayPosition = datePositions.get(todayIso()) ?? 0;
@@ -775,12 +787,26 @@ function renderTimeline(records, criticalMode = false) {
     const inRange = allMilestones.filter(milestone => isWithinRange(milestone.date, range));
     const markers = inRange.map((milestone, index) => {
       const left = datePositions.get(milestone.date);
-      const lane = index % 4;
+      const lane = index % 2;
       return `<span class="timeline-marker ${escapeHtml(milestone.kind)}"
         style="left:${left}px;--lane:${lane}"
         title="${escapeHtml(`${milestone.label}: ${formatDate(milestone.date)}`)}"
         aria-label="${escapeHtml(`${milestone.label}: ${formatDate(milestone.date)}`)}"></span>`;
     }).join("");
+    const activeRange = getActiveProcurementRange(record);
+    const visibleStart = activeRange && activeRange.start < dateToIso(range.start)
+      ? dateToIso(range.start)
+      : activeRange?.start;
+    const visibleEnd = activeRange && activeRange.end >= dateToIso(range.end)
+      ? dateToIso(addDays(range.end, -1))
+      : activeRange?.end;
+    const activeBand = activeRange && activeRange.start < dateToIso(range.end) &&
+      activeRange.end >= dateToIso(range.start)
+      ? `<span class="timeline-active-range"
+          style="left:${dateBoundaries.get(visibleStart).start}px;width:${dateBoundaries.get(visibleEnd).end - dateBoundaries.get(visibleStart).start}px"
+          title="Active procurement: ${escapeHtml(`${formatDate(activeRange.start)} to ${formatDate(activeRange.end)}`)}"
+          aria-label="Active procurement from ${escapeHtml(formatDate(activeRange.start))} to ${escapeHtml(formatDate(activeRange.end))}"></span>`
+      : "";
     const submittal = record.submittal_status;
     const procurement = record.procurement_status;
     return `<div class="timeline-row">
@@ -791,7 +817,7 @@ function renderTimeline(records, criticalMode = false) {
         </span>
       </div>
       <div class="timeline-track" style="width:${totalWidth}px;--today-position:${todayPosition}px">
-        ${markers || `<span class="timeline-summary">No dated milestones in this period</span>`}
+        ${activeBand}${markers || (!activeBand ? `<span class="timeline-summary">No dated milestones in this period</span>` : "")}
       </div>
     </div>`;
   }).join("");
@@ -819,9 +845,14 @@ function renderTimeline(records, criticalMode = false) {
 
 function renderSchedule() {
   const range = currentRange();
-  const records = state.records.filter(record =>
-    getMilestones(record).some(milestone => isWithinRange(milestone.date, range))
-  );
+  const rangeStart = dateToIso(range.start);
+  const rangeEnd = dateToIso(range.end);
+  const records = state.records.filter(record => {
+    const hasVisibleMilestone = getMilestones(record).some(milestone => isWithinRange(milestone.date, range));
+    const activeRange = getActiveProcurementRange(record);
+    const hasVisibleActiveRange = activeRange && activeRange.start < rangeEnd && activeRange.end >= rangeStart;
+    return hasVisibleMilestone || hasVisibleActiveRange;
+  });
   return `<div class="section-heading">
       <div><h2>Procurement milestones</h2><p>Markers use entered dates only; task durations are not calculated.</p></div>
       <span class="timeline-summary">${records.length} ${records.length === 1 ? "record" : "records"} in this period</span>
@@ -831,6 +862,7 @@ function renderSchedule() {
       <span class="legend-item"><i class="legend-dot approval"></i>Architect approval</span>
       <span class="legend-item"><i class="legend-dot planned"></i>Planned on site</span>
       <span class="legend-item"><i class="legend-dot actual"></i>Actual milestone</span>
+      <span class="legend-item"><i class="legend-range"></i>Active procurement range</span>
       <span class="today-legend"><i class="today-swatch"></i>Today</span>
     </div>
     <div class="schedule-spacer"></div>
@@ -850,6 +882,7 @@ function renderCritical() {
       <span class="legend-item"><i class="legend-dot order"></i>Order</span>
       <span class="legend-item"><i class="legend-dot approval"></i>Architect approval</span>
       <span class="legend-item"><i class="legend-dot actual"></i>Actual milestone</span>
+      <span class="legend-item"><i class="legend-range"></i>Active procurement range</span>
       <span class="today-legend"><i class="today-swatch"></i>Today</span>
     </div>
     <div class="schedule-spacer"></div>
