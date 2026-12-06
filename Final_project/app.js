@@ -173,6 +173,17 @@ function dayDifference(fromIso, toIso) {
   return dayNumber(toIso) - dayNumber(fromIso);
 }
 
+function subtractCalendarMonths(date, amount) {
+  const wholeMonths = Math.floor(amount);
+  const fractionalMonth = amount - wholeMonths;
+  const wholeMonthDate = addMonthsClamped(date, -wholeMonths);
+  if (fractionalMonth === 0) return wholeMonthDate;
+
+  const priorMonthDate = addMonthsClamped(wholeMonthDate, -1);
+  const daysInMonthSpan = dayDifference(dateToIso(priorMonthDate), dateToIso(wholeMonthDate));
+  return addDays(wholeMonthDate, -Math.ceil(daysInMonthSpan * fractionalMonth));
+}
+
 function isValidStatus(value, choices) {
   return choices.includes(String(value ?? "").trim());
 }
@@ -458,6 +469,48 @@ function isLongLead(record) {
   return Number(record.lead_time_months) > 2;
 }
 
+function orderByDate(record) {
+  const plannedDate = isoToDate(record.planned_on_site_date);
+  const leadTime = Number(record.lead_time_months);
+  if (!plannedDate || String(record.lead_time_months ?? "").trim() === "" ||
+    !Number.isFinite(leadTime) || leadTime < 0) return "";
+  return dateToIso(subtractCalendarMonths(plannedDate, leadTime));
+}
+
+function hotCostMilestones(record, referenceDate = todayIso()) {
+  const leadTime = Number(record.lead_time_months);
+  if (record.critical_path !== "Yes" || !isoToDate(referenceDate) ||
+    String(record.lead_time_months ?? "").trim() === "" ||
+    !Number.isFinite(leadTime) || leadTime < 0) return [];
+
+  const windowDays = leadTime > 1 ? 7 : 4;
+  const milestones = [];
+  const addIfApproaching = (date, label, incomplete) => {
+    if (!incomplete || !isoToDate(date)) return;
+    if (dayDifference(referenceDate, date) <= windowDays) milestones.push({ date, label });
+  };
+  const submittalIncomplete = !SUBMITTAL_COMPLETE.has(record.submittal_status);
+
+  addIfApproaching(record.submittal_obtain_by_date, "Submittal obtain-by", submittalIncomplete);
+  addIfApproaching(record.submittal_due_date, "Submittal due", submittalIncomplete);
+  addIfApproaching(
+    orderByDate(record),
+    "Order by",
+    record.procurement_status === "Not ordered" && !record.order_date
+  );
+  addIfApproaching(
+    record.planned_on_site_date,
+    "Planned on site",
+    record.procurement_status !== "On site" && !record.actual_on_site_date
+  );
+
+  return milestones;
+}
+
+function isHotCostItem(record, referenceDate = todayIso()) {
+  return hotCostMilestones(record, referenceDate).length > 0;
+}
+
 function recordWarnings(record) {
   const warnings = [];
   if (["Submitted", "Approved"].includes(record.submittal_status) && !record.submittal_submitted_date) {
@@ -554,7 +607,8 @@ function metricCard(title, value, detail, icon, tone, filter) {
 function renderOverview() {
   const records = state.records;
   const today = todayIso();
-  const hot = records.filter(record => record.critical_path === "Yes");
+  const hot = records.filter(record => isHotCostItem(record, today));
+  const critical = records.filter(record => record.critical_path === "Yes");
   const longLead = records.filter(isLongLead);
   const due = records.filter(record => submittalTiming(record, today) === "due");
   const overdue = records.filter(record => submittalTiming(record, today) === "overdue");
@@ -592,9 +646,19 @@ function renderOverview() {
     ? hot.slice(0, 6).map(record => `<div class="critical-item">
         <span class="critical-name">
           <button type="button" data-action="open-record" data-id="${escapeHtml(record.schedule_id)}">${escapeHtml(record.material_name)}</button>
+          <small>${escapeHtml(record.schedule_id)} · ${hotCostMilestones(record, today).map(milestone => `${milestone.label}: ${formatMonthDay(milestone.date)}`).join(", ")}</small>
+        </span>
+        <span class="pill red">Hot cost</span>
+      </div>`).join("")
+    : `<div class="empty-state"><strong>No hot cost items</strong>Critical-path items appear here when an unfinished milestone is due soon.</div>`;
+
+  const criticalMarkup = critical.length
+    ? critical.slice(0, 6).map(record => `<div class="critical-item">
+        <span class="critical-name">
+          <button type="button" data-action="open-record" data-id="${escapeHtml(record.schedule_id)}">${escapeHtml(record.material_name)}</button>
           <small>${escapeHtml(record.schedule_id)} · ${escapeHtml(record.submittal_status)}</small>
         </span>
-        <span class="pill red">Hot</span>
+        <span class="pill">Critical path</span>
       </div>`).join("")
     : `<div class="empty-state"><strong>No critical-path items</strong>Mark records Yes in the procurement log to add them.</div>`;
 
@@ -604,7 +668,7 @@ function renderOverview() {
 
   return `<div class="metric-grid">
       ${metricCard("Procurement records", `${records.length}`, "records in this project", "▤", "", "all")}
-      ${metricCard("Hot items", `${hot.length}`, "manually marked critical path", "◆", "tone-red", "hot")}
+      ${metricCard("Hot cost items", `${hot.length}`, "critical-path items with an incomplete milestone due within 4 or 7 days", "◆", "tone-red", "hot")}
       ${metricCard("Submittals due / overdue", `${due.length} / ${overdue.length}`, "due today / overdue", "◷", "tone-orange", "submittalDueOverdue")}
       ${metricCard("Long lead", `${longLead.length}`, "lead time over two calendar months", "↗", "tone-teal", "longLead")}
     </div>
@@ -627,10 +691,15 @@ function renderOverview() {
       </div>
       <section class="panel">
         <div class="panel-heading">
-          <div><h2>Critical-path summary</h2><p>Manually assigned critical-path items</p></div>
-          <button type="button" class="text-link" data-view="critical">View all</button>
+          <div><h2>Hot cost items</h2><p>Critical-path records with incomplete milestones due soon</p></div>
+          <button type="button" class="text-link" data-action="apply-filter" data-filter="hot">View log</button>
         </div>
         <div class="critical-list">${hotMarkup}</div>
+        <div class="panel-heading panel-heading-bottom">
+          <div><h2>Critical-path summary</h2><p>Manually assigned; not every critical-path item is hot</p></div>
+          <button type="button" class="text-link" data-view="critical">View all</button>
+        </div>
+        <div class="critical-list">${criticalMarkup}</div>
         <div class="panel-heading panel-heading-bottom">
           <div><h2>Long-lead watch</h2><p>Items with lead time over two calendar months</p></div>
           <button type="button" class="text-link" data-action="apply-filter" data-filter="longLead">View</button>
@@ -790,7 +859,8 @@ function renderCritical() {
 function getFilteredRecords() {
   let records = [...state.records];
   const today = todayIso();
-  if (state.logFilter === "hot" || state.logFilter === "critical") records = records.filter(record => record.critical_path === "Yes");
+  if (state.logFilter === "hot") records = records.filter(record => isHotCostItem(record, today));
+  if (state.logFilter === "critical") records = records.filter(record => record.critical_path === "Yes");
   if (state.logFilter === "longLead") records = records.filter(isLongLead);
   if (state.logFilter === "due") records = records.filter(record => submittalTiming(record, today) === "due");
   if (state.logFilter === "overdue") records = records.filter(record => submittalTiming(record, today) === "overdue");
@@ -833,7 +903,8 @@ function renderLog() {
   const statusOptions = ["all", ...SUBMITTAL_STATUSES, ...PROCUREMENT_STATUSES.filter(status => !SUBMITTAL_STATUSES.includes(status))];
   const filters = [
     ["all", "All records"],
-    ["hot", "Hot / critical path"],
+    ["hot", "Hot cost items"],
+    ["critical", "Critical path"],
     ["longLead", "Long lead"],
     ["submittalDueOverdue", "Submittals due / overdue"],
     ["due", "Submittals due today"],
@@ -893,6 +964,7 @@ function renderLogTable() {
     if (timing === "overdue") chips.push(`<span class="pill red">Submittal overdue</span>`);
     if (deliveryOverdue(record)) chips.push(`<span class="pill red">Delivery overdue</span>`);
     if (isLongLead(record)) chips.push(`<span class="pill orange">Long lead</span>`);
+    if (isHotCostItem(record)) chips.push(`<span class="pill red">Hot cost</span>`);
     if (warnings.length) chips.push(`<span class="warning-count" title="${escapeHtml(warnings.join(" "))}">${warnings.length} ${warnings.length === 1 ? "warning" : "warnings"}</span>`);
     return `<tr>
       <td><span class="record-id">${escapeHtml(record.schedule_id)}</span></td>
@@ -901,7 +973,7 @@ function renderLogTable() {
       <td><span class="pill ${statusClass(record.submittal_status)}">${escapeHtml(record.submittal_status)}</span></td>
       <td><span class="pill ${statusClass(record.procurement_status)}">${escapeHtml(record.procurement_status)}</span></td>
       <td>${escapeHtml(formatDate(record.planned_on_site_date))}</td>
-      <td><span class="pill ${record.critical_path === "Yes" ? "red" : ""}">${record.critical_path === "Yes" ? "Yes · Hot" : "No"}</span></td>
+      <td><span class="pill ${record.critical_path === "Yes" ? "red" : ""}">${record.critical_path === "Yes" ? "Yes" : "No"}</span></td>
       <td>${chips.join(" ") || `<span class="timeline-summary">—</span>`}</td>
       <td><div class="table-actions">
         <button type="button" class="small-action" data-action="edit-record" data-id="${escapeHtml(record.schedule_id)}">Edit</button>

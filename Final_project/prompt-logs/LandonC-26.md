@@ -154,3 +154,10 @@
 
 **Summary of response:** Set the hot-item look-ahead to 7 calendar days for lead times over one month and 4 days otherwise. Asked for confirmation of the milestone list and whether overdue unfinished milestones should also qualify.
 **Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
+
+## 2026-12-05 17:47 (local time)
+**Prompt:**
+> they are correct
+
+**Summary of response:** Implemented the confirmed hot-cost rule: critical-path status plus an incomplete milestone due within the lead-time-based window, including overdue milestones. Updated the specification and app labels, overview, and procurement-log filters.
+**Files changed:** `Final_project/spec.md`, `Final_project/app.js`, `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`

@@ -221,3 +221,9 @@
 - **What they asked:** Use a 7-day window when lead time exceeds one month and a 4-day window when it is less than one month.
 - **What changed:** Recorded the lead-time-based look-ahead and requested confirmation of milestone types and overdue handling.
 - **Worked:** Pending final milestone-scope confirmation before implementation.
+
+## 2026-12-05 17:47
+- **Who:** LandonC-26
+- **What they asked:** Confirmed the proposed hot-cost milestones, overdue behavior, and 4-day window for lead times of one month or less.
+- **What changed:** Updated the specification and app so hot cost items require critical-path status plus an incomplete milestone due within the lead-time-based window.
+- **Worked:** Implementation and regression validation are in progress.

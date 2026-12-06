@@ -13,3 +13,12 @@ Validated the static app in a desktop browser at `http://127.0.0.1:4173/`.
 - Invoked CSV export/template and JSON backup actions. Malformed JSON was rejected without replacing the project; a valid backup restored and persisted after reload.
 - Confirmed the due/overdue summary filter includes both categories, including a due-today record, and checked a desktop screenshot. No JavaScript page errors were reported.
 - Removed temporary test records and restored the browser project to the 12 seeded sample records.
+
+## Hot cost item regression checks — 2026-12-05
+
+- Confirmed the overview distinguishes hot cost items from critical-path records; the sample project showed 4 hot cost items and 5 critical-path records. The separate log filters returned 4 and 5 records, respectively.
+- Tested fixed-date boundaries: 7 days for lead times over one month, 4 days for one month or less, and exclusion just outside each window. Overdue incomplete milestones and due incomplete milestones on critical-path records qualified; completed milestones and non-critical-path records did not.
+- Verified order-by dates derived from planned on-site dates for whole and fractional lead times, plus incomplete versus completed on-site milestones.
+- Created, edited, reloaded, and deleted a temporary procurement record; its hot status updated when its submittal became complete.
+- Imported 250 generated valid rows in an isolated browser origin; all 262 records rendered and persisted after reload. Cleared the isolated test project and confirmed the 12 seeded records returned.
+- Checked CSV validation for valid data, missing required values, invalid dates/statuses, duplicate IDs, and malformed CSV; invalid cases were rejected.
