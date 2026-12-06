@@ -18,3 +18,10 @@
 
 **Summary of response:** Expanded red timeline bands to cover active submittal and procurement statuses, using entered submitted/order and actual/planned on-site dates. Updated the spec, verified both Gantt views, and committed and pushed the changes.
 **Files changed:** `Final_project/app.js`, `Final_project/spec.md`, `prompt-logs/LandonC-26.md`, `prompts.md`
+
+## 2026-12-05 18:20 (local time)
+**Prompt:**
+> lastly in the procurement log its self, screen 4 include the actualy dates in the columns. that information is important. fit it in there and have the dates instead of the status of the tasks.
+
+**Summary of response:** Replaced the submittal and procurement status columns with actual milestone-date columns, while keeping the planned on-site date and making the table horizontally scrollable as needed. Updated the spec and validated the log in the browser.
+**Files changed:** `Final_project/app.js`, `Final_project/styles.css`, `Final_project/spec.md`, `prompt-logs/LandonC-26.md`, `prompts.md`

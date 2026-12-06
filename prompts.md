@@ -101,3 +101,9 @@
 - **What they asked:** Extend red bars to cover active statuses, including submittals through on-site.
 - **What changed:** Expanded red ranges to active submittal/procurement statuses and use submitted/order dates through actual/planned on-site dates.
 - **Worked:** Yes; both Gantt views were checked in the browser.
+
+## 2026-12-05 18:20
+- **Who:** LandonC-26
+- **What they asked:** Show actual milestone dates in the procurement log instead of task status columns.
+- **What changed:** Replaced the status columns with actual submitted, order, architect-approval, and on-site date columns, retaining planned on-site.
+- **Worked:** Yes; the procurement log was checked in the browser.
