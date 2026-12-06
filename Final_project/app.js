@@ -47,6 +47,7 @@ const DATE_LABELS = {
   actual_on_site_date: "Actual on-site date"
 };
 const SUBMITTAL_COMPLETE = new Set(["Submitted", "Approved", "Not required"]);
+const ACTIVE_SUBMITTAL_STATUSES = new Set(["In progress", "Submitted", "Approved", "Revise and resubmit"]);
 const SAMPLE_CSV = `schedule_id,material_name,construction_phase,lead_time_months,submittal_status,submittal_obtain_by_date,submittal_due_date,submittal_submitted_date,procurement_status,order_date,architect_approval_date,planned_on_site_date,actual_on_site_date,critical_path,notes
 BETA-001,Main Switchgear,Electrical rough-in,5.5,In progress,12/8/2026,12/18/2026,,Not ordered,,,,,Yes,Long-lead item with upcoming submittal milestones.
 BETA-002,Air Handling Unit,Mechanical rough-in,6,Approved,5/4/2026,5/20/2026,5/18/2026,Ordered,6/10/2026,6/9/2026,12/10/2026,,Yes,Six-month lead; order followed architect approval.
@@ -739,13 +740,19 @@ function getMilestones(record, criticalMode = false) {
   return milestones;
 }
 
-function getActiveProcurementRange(record) {
-  if (!["Ordered", "In transit"].includes(record.procurement_status) ||
-      !record.order_date || !record.planned_on_site_date ||
-      record.order_date > record.planned_on_site_date) {
+function getActiveStatusRange(record) {
+  const activeSubmittal = ACTIVE_SUBMITTAL_STATUSES.has(record.submittal_status);
+  const activeProcurement = ["Ordered", "In transit", "On site"].includes(record.procurement_status);
+  if (!activeSubmittal && !activeProcurement) {
     return null;
   }
-  return { start: record.order_date, end: record.planned_on_site_date };
+  const submittedSubmittal = ["Submitted", "Approved", "Revise and resubmit"].includes(record.submittal_status);
+  const start = submittedSubmittal && record.submittal_submitted_date
+    ? record.submittal_submitted_date
+    : record.order_date;
+  const end = record.actual_on_site_date || record.planned_on_site_date;
+  if (!start || !end || start > end) return null;
+  return { start, end };
 }
 
 function renderTimeline(records, criticalMode = false) {
@@ -793,7 +800,7 @@ function renderTimeline(records, criticalMode = false) {
         title="${escapeHtml(`${milestone.label}: ${formatDate(milestone.date)}`)}"
         aria-label="${escapeHtml(`${milestone.label}: ${formatDate(milestone.date)}`)}"></span>`;
     }).join("");
-    const activeRange = getActiveProcurementRange(record);
+    const activeRange = getActiveStatusRange(record);
     const visibleStart = activeRange && activeRange.start < dateToIso(range.start)
       ? dateToIso(range.start)
       : activeRange?.start;
@@ -804,8 +811,8 @@ function renderTimeline(records, criticalMode = false) {
       activeRange.end >= dateToIso(range.start)
       ? `<span class="timeline-active-range"
           style="left:${dateBoundaries.get(visibleStart).start}px;width:${dateBoundaries.get(visibleEnd).end - dateBoundaries.get(visibleStart).start}px"
-          title="Active procurement: ${escapeHtml(`${formatDate(activeRange.start)} to ${formatDate(activeRange.end)}`)}"
-          aria-label="Active procurement from ${escapeHtml(formatDate(activeRange.start))} to ${escapeHtml(formatDate(activeRange.end))}"></span>`
+          title="Active status: ${escapeHtml(`${formatDate(activeRange.start)} to ${formatDate(activeRange.end)}`)}"
+          aria-label="Active status from ${escapeHtml(formatDate(activeRange.start))} to ${escapeHtml(formatDate(activeRange.end))}"></span>`
       : "";
     const submittal = record.submittal_status;
     const procurement = record.procurement_status;
@@ -849,7 +856,7 @@ function renderSchedule() {
   const rangeEnd = dateToIso(range.end);
   const records = state.records.filter(record => {
     const hasVisibleMilestone = getMilestones(record).some(milestone => isWithinRange(milestone.date, range));
-    const activeRange = getActiveProcurementRange(record);
+    const activeRange = getActiveStatusRange(record);
     const hasVisibleActiveRange = activeRange && activeRange.start < rangeEnd && activeRange.end >= rangeStart;
     return hasVisibleMilestone || hasVisibleActiveRange;
   });
@@ -862,7 +869,7 @@ function renderSchedule() {
       <span class="legend-item"><i class="legend-dot approval"></i>Architect approval</span>
       <span class="legend-item"><i class="legend-dot planned"></i>Planned on site</span>
       <span class="legend-item"><i class="legend-dot actual"></i>Actual milestone</span>
-      <span class="legend-item"><i class="legend-range"></i>Active procurement range</span>
+      <span class="legend-item"><i class="legend-range"></i>Active status range</span>
       <span class="today-legend"><i class="today-swatch"></i>Today</span>
     </div>
     <div class="schedule-spacer"></div>
@@ -882,7 +889,7 @@ function renderCritical() {
       <span class="legend-item"><i class="legend-dot order"></i>Order</span>
       <span class="legend-item"><i class="legend-dot approval"></i>Architect approval</span>
       <span class="legend-item"><i class="legend-dot actual"></i>Actual milestone</span>
-      <span class="legend-item"><i class="legend-range"></i>Active procurement range</span>
+      <span class="legend-item"><i class="legend-range"></i>Active status range</span>
       <span class="today-legend"><i class="today-swatch"></i>Today</span>
     </div>
     <div class="schedule-spacer"></div>

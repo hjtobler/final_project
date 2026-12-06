@@ -95,3 +95,9 @@
 - **What they asked:** Make the Gantt chart rows two-fifths their current height and highlight active items red from start date to end date.
 - **What changed:** Reduced schedule row height and added clipped red active-procurement date bands to both Gantt views, with a matching legend and spec update.
 - **Worked:** Yes; targeted behavior checks and app smoke checks passed.
+
+## 2026-12-05 18:14
+- **Who:** LandonC-26
+- **What they asked:** Extend red bars to cover active statuses, including submittals through on-site.
+- **What changed:** Expanded red ranges to active submittal/procurement statuses and use submitted/order dates through actual/planned on-site dates.
+- **Worked:** Yes; both Gantt views were checked in the browser.

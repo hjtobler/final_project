@@ -11,3 +11,10 @@
 
 **Summary of response:** Reduced Gantt row height and added a red active-procurement range between entered order and planned on-site dates in both schedule views. Updated the spec, ran validation, and committed and pushed the changes.
 **Files changed:** `Final_project/app.js`, `Final_project/styles.css`, `Final_project/spec.md`, `prompt-logs/LandonC-26.md`, `prompts.md`
+
+## 2026-12-05 18:14 (local time)
+**Prompt:**
+> update the red bars to include any active status now just what it was before. if hte submittal has been submitted to it is on site it should have a red bar.
+
+**Summary of response:** Expanded red timeline bands to cover active submittal and procurement statuses, using entered submitted/order and actual/planned on-site dates. Updated the spec, verified both Gantt views, and committed and pushed the changes.
+**Files changed:** `Final_project/app.js`, `Final_project/spec.md`, `prompt-logs/LandonC-26.md`, `prompts.md`
