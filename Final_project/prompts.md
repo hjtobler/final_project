@@ -209,3 +209,9 @@
 - **What they asked:** Define hot cost items as incomplete procurement milestones whose delay risks delaying the project, with long-lead un-ordered items becoming hot as the needed-by date approaches their lead-time window.
 - **What changed:** Asked whether the lead-time trigger should be the date the planned on-site date is within one lead time and whether other incomplete milestones should qualify.
 - **Worked:** Pending confirmation of the precise trigger before implementation.
+
+## 2026-12-05 17:44
+- **Who:** LandonC-26
+- **What they asked:** Clarified that an item is hot when it is on the critical path and any important date is approaching while its milestone remains incomplete; the order-by cutoff was only an example.
+- **What changed:** Asked how many days count as “approaching” and which milestone dates should be evaluated.
+- **Worked:** Pending clarification of the time window and milestone rules before implementation.

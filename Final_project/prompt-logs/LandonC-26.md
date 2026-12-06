@@ -140,3 +140,10 @@
 
 **Summary of response:** Clarified that hot cost items should reflect incomplete, time-sensitive procurement that risks delaying the project, rather than critical-path status alone. Asked to confirm the exact lead-time cutoff and whether other milestones should also qualify.
 **Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
+
+## 2026-12-05 17:44 (local time)
+**Prompt:**
+> The order by cut off was jjust an example it any of the important dates are approaching and are not done yet and the item is on the critical path then it is a hot cost tiem
+
+**Summary of response:** Refined the rule: an item must be on the critical path and have an approaching but incomplete important milestone to qualify as a hot cost item. Asked for the time window and which milestone dates to treat as relevant before implementation.
+**Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
