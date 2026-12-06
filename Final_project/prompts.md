@@ -197,3 +197,9 @@
 - **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
 - **What changed:** Fast-forwarded `main` to `3f6485e` and summarized Ethan's procurement overview app and validation notes.
 - **Worked:** Yes; the latest GitHub changes are pulled locally.
+
+## 2026-12-05 17:42
+- **Who:** LandonC-26
+- **What they asked:** Clarify the requirements for a hot cost item, distinct from critical-path status.
+- **What changed:** Checked the current spec and app; asked for the cost criterion and threshold needed to define hot cost items.
+- **Worked:** Pending clarification before revising the specification or app.

@@ -126,3 +126,10 @@
 
 **Summary of response:** Fast-forwarded `main` to `3f6485e` and reviewed the teammate's app implementation and validation notes. Ethan added the procurement overview app, styling, and browser validation results.
 **Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
+
+## 2026-12-05 17:42 (local time)
+**Prompt:**
+> okay great now i need to make revisisons to the hot cost items. if they are on the critical path that does not mean they are a hot cost item. what are the requiemetns for a hot cost item?
+
+**Summary of response:** Reviewed the current specification and app: hot items are defined by the critical-path flag, and no separate cost-based rule is specified. Asked for the cost criterion and threshold needed to distinguish hot cost items from critical-path items.
+**Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
