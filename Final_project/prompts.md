@@ -203,3 +203,9 @@
 - **What they asked:** Clarify the requirements for a hot cost item, distinct from critical-path status.
 - **What changed:** Checked the current spec and app; asked for the cost criterion and threshold needed to define hot cost items.
 - **Worked:** Pending clarification before revising the specification or app.
+
+## 2026-12-05 17:43
+- **Who:** LandonC-26
+- **What they asked:** Define hot cost items as incomplete procurement milestones whose delay risks delaying the project, with long-lead un-ordered items becoming hot as the needed-by date approaches their lead-time window.
+- **What changed:** Asked whether the lead-time trigger should be the date the planned on-site date is within one lead time and whether other incomplete milestones should qualify.
+- **Worked:** Pending confirmation of the precise trigger before implementation.

@@ -133,3 +133,10 @@
 
 **Summary of response:** Reviewed the current specification and app: hot items are defined by the critical-path flag, and no separate cost-based rule is specified. Asked for the cost criterion and threshold needed to distinguish hot cost items from critical-path items.
 **Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
+
+## 2026-12-05 17:43 (local time)
+**Prompt:**
+> a hot cost item is an item that if delayed will cause the whole project to be delayed. meaning the due date forone part of that task is coming up and it is not done yet. so if something with a long lead time is not ordered yet and the date we need it by is approaching the lead time length then that woud be a hot cost time.
+
+**Summary of response:** Clarified that hot cost items should reflect incomplete, time-sensitive procurement that risks delaying the project, rather than critical-path status alone. Asked to confirm the exact lead-time cutoff and whether other milestones should also qualify.
+**Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
