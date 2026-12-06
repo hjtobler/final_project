@@ -107,3 +107,9 @@
 - **What they asked:** Show actual milestone dates in the procurement log instead of task status columns.
 - **What changed:** Replaced the status columns with actual submitted, order, architect-approval, and on-site date columns, retaining planned on-site.
 - **Worked:** Yes; the procurement log was checked in the browser.
+
+## 2026-12-05 18:38
+- **Who:** LandonC-26
+- **What they asked:** Show the dates tasks need to happen by from the CSV in the procurement log.
+- **What changed:** Switched the date columns to submittal obtain-by, submittal due, and planned on-site dates.
+- **Worked:** Yes; verified the columns and displayed sample dates in the browser.

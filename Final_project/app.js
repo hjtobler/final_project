@@ -974,11 +974,9 @@ function renderLog() {
             <th><button type="button" class="sort-button" data-action="sort-records" data-key="schedule_id">Schedule ID</button></th>
             <th><button type="button" class="sort-button" data-action="sort-records" data-key="material_name">Material / phase</button></th>
             <th><button type="button" class="sort-button" data-action="sort-records" data-key="lead_time_months">Lead time</button></th>
-            <th class="date-heading"><button type="button" class="sort-button" data-action="sort-records" data-key="submittal_submitted_date">Actual submitted</button></th>
-            <th class="date-heading"><button type="button" class="sort-button" data-action="sort-records" data-key="order_date">Actual order</button></th>
-            <th class="date-heading"><button type="button" class="sort-button" data-action="sort-records" data-key="architect_approval_date">Actual architect approval</button></th>
-            <th><button type="button" class="sort-button" data-action="sort-records" data-key="planned_on_site_date">Planned on site</button></th>
-            <th><button type="button" class="sort-button" data-action="sort-records" data-key="actual_on_site_date">Actual on site</button></th>
+            <th class="date-heading"><button type="button" class="sort-button" data-action="sort-records" data-key="submittal_obtain_by_date">Submittal obtain-by</button></th>
+            <th class="date-heading"><button type="button" class="sort-button" data-action="sort-records" data-key="submittal_due_date">Submittal due</button></th>
+            <th class="date-heading"><button type="button" class="sort-button" data-action="sort-records" data-key="planned_on_site_date">Planned on site</button></th>
             <th><button type="button" class="sort-button" data-action="sort-records" data-key="critical_path">Critical path</button></th>
             <th>Checks</th><th>Actions</th>
           </tr></thead>
@@ -995,7 +993,7 @@ function renderLogTable() {
   const resultCount = document.getElementById("result-count");
   resultCount.textContent = `${records.length} ${records.length === 1 ? "record" : "records"} shown`;
   if (!records.length) {
-    body.innerHTML = `<tr><td class="empty-table" colspan="11">No records match the current search and filters.</td></tr>`;
+    body.innerHTML = `<tr><td class="empty-table" colspan="9">No records match the current search and filters.</td></tr>`;
     return;
   }
   body.innerHTML = records.map(record => {
@@ -1012,11 +1010,9 @@ function renderLogTable() {
       <td><span class="record-id">${escapeHtml(record.schedule_id)}</span></td>
       <td class="material-cell"><strong>${escapeHtml(record.material_name)}</strong><small>${escapeHtml(record.construction_phase || "No phase assigned")}</small></td>
       <td>${escapeHtml(formatLeadTime(record.lead_time_months))}</td>
-      <td class="date-cell">${escapeHtml(formatDate(record.submittal_submitted_date))}</td>
-      <td class="date-cell">${escapeHtml(formatDate(record.order_date))}</td>
-      <td class="date-cell">${escapeHtml(formatDate(record.architect_approval_date))}</td>
+      <td class="date-cell">${escapeHtml(formatDate(record.submittal_obtain_by_date))}</td>
+      <td class="date-cell">${escapeHtml(formatDate(record.submittal_due_date))}</td>
       <td class="date-cell">${escapeHtml(formatDate(record.planned_on_site_date))}</td>
-      <td class="date-cell">${escapeHtml(formatDate(record.actual_on_site_date))}</td>
       <td><span class="pill ${record.critical_path === "Yes" ? "red" : ""}">${record.critical_path === "Yes" ? "Yes" : "No"}</span></td>
       <td>${chips.join(" ") || `<span class="timeline-summary">—</span>`}</td>
       <td><div class="table-actions">

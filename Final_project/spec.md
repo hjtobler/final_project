@@ -56,7 +56,7 @@ The app compares entered values and dates to produce flags and date-based views.
 - **Overview:** hot cost-item, submittal due/overdue, and long-lead summaries; a two-week submittal look-ahead; and a separate critical-path summary. Summary items link to the matching procurement-log records.
 - **Three-month procurement schedule:** a Gantt-style timeline with order, architect-approval, and on-site date markers. Show active submittal/procurement ranges in red between their entered start and end dates.
 - **Three-month critical-path look-ahead:** a Gantt-style timeline showing records manually marked as critical path, with their dates and statuses. Show active submittal/procurement ranges in red between their entered start and end dates.
-- **Procurement log:** searchable, sortable, filterable records with controls to add, edit, and delete entries. Show actual submitted, order, architect-approval, and on-site dates in the table instead of submittal and procurement status columns; keep the planned on-site date visible.
+- **Procurement log:** searchable, sortable, filterable records with controls to add, edit, and delete entries. Show the submittal obtain-by, submittal due, and planned on-site target dates in the table instead of submittal and procurement status columns.
 - **Feedback and files:** status/date warnings, CSV import row errors and valid/rejected counts, downloadable CSV exports, and downloadable/restorable JSON backups.
 
 ## Flags and schedule behavior

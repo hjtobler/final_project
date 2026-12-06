@@ -25,3 +25,10 @@
 
 **Summary of response:** Replaced the submittal and procurement status columns with actual milestone-date columns, while keeping the planned on-site date and making the table horizontally scrollable as needed. Updated the spec and validated the log in the browser.
 **Files changed:** `Final_project/app.js`, `Final_project/styles.css`, `Final_project/spec.md`, `prompt-logs/LandonC-26.md`, `prompts.md`
+
+## 2026-12-05 18:38 (local time)
+**Prompt:**
+> the dates in the procurement log need to be the dates it needs to happen by. the dates inthe csv file.
+
+**Summary of response:** Changed the procurement-log date columns to show the CSV target dates: submittal obtain-by, submittal due, and planned on-site. Reduced the table's minimum width and verified the displayed sample dates in the browser.
+**Files changed:** `Final_project/app.js`, `Final_project/styles.css`, `Final_project/spec.md`, `prompt-logs/LandonC-26.md`, `prompts.md`
