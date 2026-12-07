@@ -53,10 +53,10 @@ The app compares entered values and dates to produce flags and date-based views.
 
 ## Outputs
 
-- **Overview:** hot cost-item, submittal due/overdue, and long-lead summaries; a two-week submittal look-ahead; and a separate critical-path summary. Summary items link to the matching procurement-log records.
+- **Overview:** hot cost-item, submittal due/overdue, and long-lead summaries; a two-week submittal look-ahead; a separate critical-path summary; and a focus-next list of incomplete procurement steps. The focus list ranks overdue steps first, then the nearest recorded or explicitly calculated target dates, with hot and critical-path records breaking ties and missing target dates after dated items. Summary items link to the matching procurement-log records.
 - **Three-month procurement schedule:** a Gantt-style timeline with order, architect-approval, and on-site date markers. Show active submittal/procurement ranges in red between their entered start and end dates.
 - **Three-month critical-path look-ahead:** a Gantt-style timeline showing records manually marked as critical path, with their dates and statuses. Show active submittal/procurement ranges in red between their entered start and end dates.
-- **Procurement log:** searchable, sortable, filterable records with controls to add, edit, and delete entries. Show the submittal obtain-by, submittal due, and planned on-site target dates in the table instead of submittal and procurement status columns.
+- **Procurement log:** searchable, sortable, filterable records with controls to add, edit, and delete entries. Show the submittal obtain-by, submittal due, and planned on-site target dates in the table instead of submittal and procurement status columns. Include a next-step/target-date column and let users open a record's procurement process details from its material name.
 - **Feedback and files:** status/date warnings, CSV import row errors and valid/rejected counts, downloadable CSV exports, and downloadable/restorable JSON backups.
 
 ## Flags and schedule behavior
@@ -83,6 +83,8 @@ The app runs in a desktop browser and stores data only in that browser on that d
 
 ## Acceptance checks
 - Create and edit a record; verify its changes appear in the log, overview, and relevant schedule views, then reload the app and confirm the record remains.
+- Select a record from the log or another page and verify its current process statuses, next step, available target date, and any missing-date or status/date warnings are clear. Do not invent dates when no target is recorded.
+- Verify the overview focus list puts overdue next steps before future dates, sorts dated work from soonest to latest, shows missing target dates after dated work, and excludes records marked complete.
 - Mark a record critical path and verify it appears in the critical-path view but is not hot unless an important milestone is incomplete and due within its 4- or 7-day window. Verify an item becomes hot at the inclusive window boundary, remains hot when overdue and incomplete, and is not hot when the milestone is complete or the record is not critical path. Confirm no float is calculated.
 - Verify submittal due/overdue and delivery overdue behavior around their respective dates.
 - Import valid template CSV rows; verify duplicates and invalid dates are reported and not silently imported. Export the records and verify the exported columns match the template.

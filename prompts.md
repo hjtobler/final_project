@@ -125,3 +125,15 @@
 - **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
 - **What changed:** Fast-forwarded `main` to `0d0a629` after preserving a pre-existing edit to the nested `Final_project/prompts.md`; summarized the app, dataset, hot-item, schedule, and procurement-log updates.
 - **Worked:** Yes; the local branch now tracks `origin/main`.
+
+## 2026-12-07 08:47
+- **Who:** hjtobler
+- **What they asked:** Make a procurement item clickable to show its process status, next step, and required date.
+- **What changed:** Added clickable process details, milestone status/date summaries, and a next-step/target-date column to the procurement log; documented the behavior in the spec.
+- **Worked:** Yes; verified details for submittal and ordered records in the browser.
+
+## 2026-12-07 08:56
+- **Who:** hjtobler
+- **What they asked:** Add an overview section that prioritizes procurement materials needing attention soonest.
+- **What changed:** Added a five-item focus queue that sorts overdue steps first, then dated steps by target date, with hot and critical-path tie-breakers; records without target dates follow dated items.
+- **Worked:** Yes; browser validation showed overdue items ahead of upcoming targets and excluded completed records.

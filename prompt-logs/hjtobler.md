@@ -163,3 +163,17 @@
 
 **Summary of response:** Fetched and fast-forwarded `main` to `0d0a629` (20 commits from the previous local head), then reviewed teammate app, spec, dataset, and validation updates. Preserved the pre-existing edit to `Final_project/prompts.md` in a named Git stash because it overlapped with upstream changes; configured `main` to track `origin/main`.
 **Files changed:** `prompts.md`, `prompt-logs/hjtobler.md`; pulled `Final_project/01_data/README.md`, `Final_project/01_data/beta_procurement.csv`, `Final_project/01_data/duplicate_schedule_ids.csv`, `Final_project/01_data/invalid_dates.csv`, `Final_project/01_data/invalid_required_fields.csv`, `Final_project/01_data/invalid_statuses.csv`, `Final_project/01_data/malformed_csv.csv`, `Final_project/01_data/procurement.csv`, `Final_project/02_validation/README.md`, `Final_project/app.js`, `Final_project/index.html`, `Final_project/prompt-logs/LandonC-26.md`, `Final_project/prompt-logs/ethan-tid.md`, `Final_project/prompts.md`, `Final_project/spec.md`, `Final_project/styles.css`, `prompt-logs/LandonC-26.md`, `prompts.md`.
+
+## 2026-12-07 08:47 (local time)
+**Prompt:**
+> can we make it so that when I click on the item, I can see where it is in the procurement process? like it has a status column that shows the next step and the required date for that next step?
+
+**Summary of response:** Added clickable material names that open a procurement-process view with current statuses, milestones, warnings, and the next step/date. Added a next-step/target-date column to the log and documented the behavior.
+**Files changed:** `Final_project/app.js`, `Final_project/index.html`, `Final_project/styles.css`, `Final_project/spec.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 08:56 (local time)
+**Prompt:**
+> could you make a section in the overview that shows the materials in procurement that we should focus on soonest? almost like a prioritizer section
+
+**Summary of response:** Added a five-item overview focus queue ranked by overdue status and next target date, using hot-cost and critical-path status for ties; undated next steps appear after dated steps. Verified the ordering and completed-record exclusion in the browser.
+**Files changed:** `Final_project/app.js`, `Final_project/styles.css`, `Final_project/spec.md`, `prompts.md`, `prompt-logs/hjtobler.md`

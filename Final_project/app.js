@@ -78,6 +78,7 @@ const state = {
 
 const pageContent = document.getElementById("page-content");
 const recordDialog = document.getElementById("record-dialog");
+const recordDetailsDialog = document.getElementById("record-details-dialog");
 const importDialog = document.getElementById("import-dialog");
 const recordForm = document.getElementById("record-form");
 const toast = document.getElementById("toast");
@@ -538,6 +539,138 @@ function recordWarnings(record) {
   return warnings;
 }
 
+function getNextProcessStep(record) {
+  const submittalStatus = record.submittal_status;
+  if (submittalStatus === "Not started") {
+    const targetDate = record.submittal_obtain_by_date || record.submittal_due_date;
+    return {
+      label: "Prepare submittal",
+      dueLabel: targetDate
+        ? `${record.submittal_obtain_by_date ? "Obtain by" : "Submit by"}: ${formatDate(targetDate)}`
+        : "No submittal target date recorded",
+      date: targetDate,
+      complete: false
+    };
+  }
+  if (submittalStatus === "In progress" || submittalStatus === "Revise and resubmit") {
+    const targetDate = record.submittal_due_date || record.submittal_obtain_by_date;
+    return {
+      label: submittalStatus === "In progress" ? "Submit submittal" : "Resubmit revised submittal",
+      dueLabel: targetDate
+        ? `${record.submittal_due_date ? "Submit by" : "Obtain by"}: ${formatDate(targetDate)}`
+        : "No submittal target date recorded",
+      date: targetDate,
+      complete: false
+    };
+  }
+  if (submittalStatus === "Submitted") {
+    return {
+      label: "Await architect approval",
+      dueLabel: "No architect-approval target date recorded",
+      date: "",
+      complete: false
+    };
+  }
+
+  if (record.procurement_status === "Not ordered") {
+    const targetDate = orderByDate(record);
+    return {
+      label: "Place order",
+      dueLabel: targetDate
+        ? `Calculated order-by: ${formatDate(targetDate)}`
+        : "No order-by target available; enter a planned on-site date",
+      date: targetDate,
+      complete: false
+    };
+  }
+  if (record.procurement_status === "Ordered") {
+    return {
+      label: "Track shipment",
+      dueLabel: record.planned_on_site_date
+        ? `Planned on-site: ${formatDate(record.planned_on_site_date)}`
+        : "No planned on-site date recorded",
+      date: record.planned_on_site_date,
+      complete: false
+    };
+  }
+  if (record.procurement_status === "In transit") {
+    return {
+      label: "Receive delivery",
+      dueLabel: record.planned_on_site_date
+        ? `Planned on-site: ${formatDate(record.planned_on_site_date)}`
+        : "No planned on-site date recorded",
+      date: record.planned_on_site_date,
+      complete: false
+    };
+  }
+
+  return {
+    label: "Procurement complete",
+    dueLabel: record.actual_on_site_date
+      ? `Actual on-site: ${formatDate(record.actual_on_site_date)}`
+      : record.planned_on_site_date
+        ? `Planned on-site: ${formatDate(record.planned_on_site_date)}; actual date missing`
+        : "Actual on-site date not recorded",
+    date: record.actual_on_site_date || "",
+    complete: true
+  };
+}
+
+function getProcessStages(record) {
+  const submittalStatus = record.submittal_status;
+  const submittalSkipped = submittalStatus === "Not required";
+  const submittalComplete = ["Submitted", "Approved"].includes(submittalStatus);
+  const approvalComplete = submittalStatus === "Approved";
+  const approvalCurrent = submittalStatus === "Submitted";
+  const orderComplete = record.procurement_status !== "Not ordered";
+  const deliveryComplete = record.procurement_status === "On site";
+  const deliveryCurrent = record.procurement_status === "In transit";
+  const orderTarget = orderByDate(record);
+
+  return [
+    {
+      label: "Submittal",
+      status: submittalStatus,
+      state: submittalSkipped ? "skipped" : submittalComplete ? "complete" : "current",
+      date: record.submittal_submitted_date
+        ? `Submitted: ${formatDate(record.submittal_submitted_date)}`
+        : record.submittal_obtain_by_date || record.submittal_due_date
+          ? `Target: ${formatDate(record.submittal_obtain_by_date || record.submittal_due_date)}`
+          : "No target or actual date recorded"
+    },
+    {
+      label: "Architect approval",
+      status: approvalComplete ? "Approved" : approvalCurrent ? "Awaiting approval" : submittalSkipped ? "Not required" : "Pending",
+      state: submittalSkipped ? "skipped" : approvalComplete ? "complete" : approvalCurrent ? "current" : "pending",
+      date: record.architect_approval_date
+        ? `Actual approval: ${formatDate(record.architect_approval_date)}`
+        : submittalSkipped
+          ? "Not required"
+          : "No approval target date recorded"
+    },
+    {
+      label: "Order",
+      status: record.procurement_status === "Not ordered" ? "Not ordered" : record.procurement_status,
+      state: orderComplete ? "complete" : "current",
+      date: record.order_date
+        ? `Actual order: ${formatDate(record.order_date)}`
+        : orderTarget
+          ? `Calculated order-by: ${formatDate(orderTarget)}`
+          : "No order date or target recorded"
+    },
+    {
+      label: "Delivery",
+      status: deliveryComplete ? "On site" : deliveryCurrent ? "In transit" : record.procurement_status === "Ordered" ? "Awaiting shipment" : "Pending",
+      state: deliveryComplete ? "complete" : deliveryCurrent ? "current" : "pending",
+      date: record.actual_on_site_date
+        ? `Actual on-site: ${formatDate(record.actual_on_site_date)}`
+        : record.planned_on_site_date
+          ? `Planned on-site: ${formatDate(record.planned_on_site_date)}`
+          : "No target or actual date recorded"
+    }
+  ];
+}
+
 function statusClass(value) {
   if (["Approved", "On site"].includes(value)) return "green";
   if (["In progress", "Ordered"].includes(value)) return "blue";
@@ -611,6 +744,23 @@ function renderOverview() {
   const hot = records.filter(record => isHotCostItem(record, today));
   const critical = records.filter(record => record.critical_path === "Yes");
   const longLead = records.filter(isLongLead);
+  const focusItems = records.map(record => ({
+    record,
+    nextStep: getNextProcessStep(record),
+    hot: isHotCostItem(record, today),
+    critical: record.critical_path === "Yes"
+  })).filter(item => !item.nextStep.complete)
+    .sort((left, right) => {
+      if (!left.nextStep.date && right.nextStep.date) return 1;
+      if (left.nextStep.date && !right.nextStep.date) return -1;
+      if (left.nextStep.date && right.nextStep.date) {
+        const dateOrder = left.nextStep.date.localeCompare(right.nextStep.date);
+        if (dateOrder) return dateOrder;
+      }
+      return Number(right.hot) - Number(left.hot) ||
+        Number(right.critical) - Number(left.critical) ||
+        left.record.schedule_id.localeCompare(right.record.schedule_id);
+    });
   const due = records.filter(record => submittalTiming(record, today) === "due");
   const overdue = records.filter(record => submittalTiming(record, today) === "overdue");
   const upcoming = [];
@@ -653,6 +803,28 @@ function renderOverview() {
       </div>`).join("")
     : `<div class="empty-state"><strong>No hot cost items</strong>Critical-path items appear here when an unfinished milestone is due soon.</div>`;
 
+  const focusMarkup = focusItems.length
+    ? focusItems.slice(0, 5).map(item => {
+      const daysUntil = item.nextStep.date ? dayDifference(today, item.nextStep.date) : null;
+      const priority = daysUntil === null
+        ? { label: "Date needed", tone: "purple" }
+        : daysUntil < 0
+          ? { label: "Overdue", tone: "red" }
+          : daysUntil === 0
+            ? { label: "Due today", tone: "orange" }
+            : daysUntil <= 7
+              ? { label: `Due in ${daysUntil} ${daysUntil === 1 ? "day" : "days"}`, tone: "orange" }
+              : { label: "Upcoming", tone: "" };
+      return `<div class="critical-item focus-item">
+        <span class="critical-name">
+          <button type="button" data-action="open-record" data-id="${escapeHtml(item.record.schedule_id)}">${escapeHtml(item.record.material_name)}</button>
+          <small>${escapeHtml(item.record.schedule_id)} · ${escapeHtml(item.nextStep.label)} · ${escapeHtml(item.nextStep.dueLabel)}</small>
+        </span>
+        <span class="pill ${priority.tone}">${priority.label}</span>
+      </div>`;
+    }).join("")
+    : `<div class="empty-state"><strong>Nothing needs a next step</strong>All procurement records are marked complete.</div>`;
+
   const criticalMarkup = critical.length
     ? critical.slice(0, 6).map(record => `<div class="critical-item">
         <span class="critical-name">
@@ -691,6 +863,10 @@ function renderOverview() {
         </section>
       </div>
       <section class="panel">
+        <div class="panel-heading">
+          <div><h2>Focus next</h2><p>Overdue steps first, then the closest target dates</p></div>
+        </div>
+        <div class="critical-list priority-list">${focusMarkup}</div>
         <div class="panel-heading">
           <div><h2>Hot cost items</h2><p>Critical-path records with incomplete milestones due soon</p></div>
           <button type="button" class="text-link" data-action="apply-filter" data-filter="hot">View log</button>
@@ -955,7 +1131,7 @@ function renderLog() {
   ];
   return `<section class="panel log-panel">
       <div class="panel-heading">
-        <div><h2>Procurement records</h2><p>Search, filter, sort, and update the project log.</p></div>
+        <div><h2>Procurement records</h2><p>Select a material to see its process status and next target date.</p></div>
         <span class="timeline-summary">${state.records.length} total ${state.records.length === 1 ? "record" : "records"}</span>
       </div>
       <div class="log-toolbar">
@@ -974,6 +1150,7 @@ function renderLog() {
             <th><button type="button" class="sort-button" data-action="sort-records" data-key="schedule_id">Schedule ID</button></th>
             <th><button type="button" class="sort-button" data-action="sort-records" data-key="material_name">Material / phase</button></th>
             <th><button type="button" class="sort-button" data-action="sort-records" data-key="lead_time_months">Lead time</button></th>
+            <th>Next step / target date</th>
             <th class="date-heading"><button type="button" class="sort-button" data-action="sort-records" data-key="submittal_obtain_by_date">Submittal obtain-by</button></th>
             <th class="date-heading"><button type="button" class="sort-button" data-action="sort-records" data-key="submittal_due_date">Submittal due</button></th>
             <th class="date-heading"><button type="button" class="sort-button" data-action="sort-records" data-key="planned_on_site_date">Planned on site</button></th>
@@ -993,12 +1170,14 @@ function renderLogTable() {
   const resultCount = document.getElementById("result-count");
   resultCount.textContent = `${records.length} ${records.length === 1 ? "record" : "records"} shown`;
   if (!records.length) {
-    body.innerHTML = `<tr><td class="empty-table" colspan="9">No records match the current search and filters.</td></tr>`;
+    body.innerHTML = `<tr><td class="empty-table" colspan="10">No records match the current search and filters.</td></tr>`;
     return;
   }
   body.innerHTML = records.map(record => {
     const warnings = recordWarnings(record);
     const timing = submittalTiming(record);
+    const nextStep = getNextProcessStep(record);
+    const nextStepOverdue = nextStep.date && !nextStep.complete && nextStep.date < todayIso();
     const chips = [];
     if (timing === "due") chips.push(`<span class="pill orange">Due today</span>`);
     if (timing === "overdue") chips.push(`<span class="pill red">Submittal overdue</span>`);
@@ -1008,8 +1187,9 @@ function renderLogTable() {
     if (warnings.length) chips.push(`<span class="warning-count" title="${escapeHtml(warnings.join(" "))}">${warnings.length} ${warnings.length === 1 ? "warning" : "warnings"}</span>`);
     return `<tr>
       <td><span class="record-id">${escapeHtml(record.schedule_id)}</span></td>
-      <td class="material-cell"><strong>${escapeHtml(record.material_name)}</strong><small>${escapeHtml(record.construction_phase || "No phase assigned")}</small></td>
+      <td class="material-cell"><button type="button" class="record-link" data-action="open-record" data-id="${escapeHtml(record.schedule_id)}" aria-label="View procurement process for ${escapeHtml(record.material_name)}"><strong>${escapeHtml(record.material_name)}</strong></button><small>${escapeHtml(record.construction_phase || "No phase assigned")}</small></td>
       <td>${escapeHtml(formatLeadTime(record.lead_time_months))}</td>
+      <td class="next-step-cell"><strong>${escapeHtml(nextStep.label)}</strong><small>${escapeHtml(nextStep.dueLabel)}${nextStepOverdue ? ` <span class="next-step-overdue">Overdue</span>` : ""}</small></td>
       <td class="date-cell">${escapeHtml(formatDate(record.submittal_obtain_by_date))}</td>
       <td class="date-cell">${escapeHtml(formatDate(record.submittal_due_date))}</td>
       <td class="date-cell">${escapeHtml(formatDate(record.planned_on_site_date))}</td>
@@ -1021,6 +1201,50 @@ function renderLogTable() {
       </div></td>
     </tr>`;
   }).join("");
+}
+
+function openRecordDetails(record) {
+  const nextStep = getNextProcessStep(record);
+  const nextStepOverdue = nextStep.date && !nextStep.complete && nextStep.date < todayIso();
+  const stages = getProcessStages(record);
+  const warnings = recordWarnings(record);
+  const content = document.getElementById("record-details-content");
+  recordDetailsDialog.dataset.id = record.schedule_id;
+  content.innerHTML = `
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow">PROCUREMENT PROCESS</p>
+        <h2 id="record-details-title">${escapeHtml(record.material_name)}</h2>
+        <p class="detail-record-id">${escapeHtml(record.schedule_id)}${record.construction_phase ? ` · ${escapeHtml(record.construction_phase)}` : ""}</p>
+      </div>
+      <button type="button" class="dialog-close" data-action="close-details-dialog" aria-label="Close details">×</button>
+    </div>
+    <div class="detail-statuses">
+      <span>Submittal <b class="pill ${statusClass(record.submittal_status)}">${escapeHtml(record.submittal_status)}</b></span>
+      <span>Procurement <b class="pill ${statusClass(record.procurement_status)}">${escapeHtml(record.procurement_status)}</b></span>
+      <span>Critical path <b class="pill ${record.critical_path === "Yes" ? "red" : ""}">${record.critical_path === "Yes" ? "Yes" : "No"}</b></span>
+    </div>
+    <section class="next-step-card${nextStepOverdue ? " overdue" : ""}" aria-label="Next procurement step">
+      <p class="eyebrow">${nextStep.complete ? "CURRENT STATUS" : "NEXT STEP"}</p>
+      <strong>${escapeHtml(nextStep.label)}</strong>
+      <span>${escapeHtml(nextStep.dueLabel)}${nextStepOverdue ? ` · Overdue` : ""}</span>
+    </section>
+    <section class="process-section" aria-labelledby="process-stage-title">
+      <h3 id="process-stage-title">Procurement milestones</h3>
+      <ol class="process-stage-list">
+        ${stages.map(stage => `<li class="process-stage ${stage.state}">
+          <span class="process-stage-marker" aria-hidden="true"></span>
+          <div><strong>${escapeHtml(stage.label)}</strong><span class="pill ${statusClass(stage.status)}">${escapeHtml(stage.status)}</span><small>${escapeHtml(stage.date)}</small></div>
+        </li>`).join("")}
+      </ol>
+    </section>
+    ${warnings.length ? `<section class="detail-warnings" aria-label="Status and date warnings"><strong>${warnings.length === 1 ? "Status/date warning" : "Status/date warnings"}</strong><ul>${warnings.map(warning => `<li>${escapeHtml(warning)}</li>`).join("")}</ul></section>` : ""}
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="view-in-log" data-id="${escapeHtml(record.schedule_id)}">Open in procurement log</button>
+      <button type="button" class="button button-secondary" data-action="edit-details-record" data-id="${escapeHtml(record.schedule_id)}">Edit record</button>
+      <button type="button" class="button button-primary" data-action="close-details-dialog">Done</button>
+    </div>`;
+  recordDetailsDialog.showModal();
 }
 
 function openRecordDialog(record = null) {
@@ -1368,6 +1592,20 @@ function handleAction(button) {
     const record = state.records.find(item => item.schedule_id === button.dataset.id);
     if (record) openRecordDialog(record);
   }
+  if (action === "open-record") {
+    const record = state.records.find(item => item.schedule_id === button.dataset.id);
+    if (record) openRecordDetails(record);
+  }
+  if (action === "close-details-dialog") recordDetailsDialog.close();
+  if (action === "edit-details-record") {
+    const record = state.records.find(item => item.schedule_id === button.dataset.id);
+    recordDetailsDialog.close();
+    if (record) openRecordDialog(record);
+  }
+  if (action === "view-in-log") {
+    recordDetailsDialog.close();
+    navigateToLog("all", button.dataset.id || "");
+  }
   if (action === "delete-record") deleteRecord(button.dataset.id);
   if (action === "close-record-dialog") recordDialog.close();
   if (action === "import-csv") openCsvImport();
@@ -1378,7 +1616,6 @@ function handleAction(button) {
   if (action === "confirm-import") confirmCsvImport();
   if (action === "close-import-dialog") closeImportDialog();
   if (action === "apply-filter") navigateToLog(button.dataset.filter || "all");
-  if (action === "open-record") navigateToLog("all", button.dataset.id || "");
   if (action === "sort-records") {
     const key = button.dataset.key;
     state.sortDirection = state.sortKey === key ? state.sortDirection * -1 : 1;

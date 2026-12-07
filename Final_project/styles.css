@@ -271,6 +271,9 @@ button.metric-card:hover { border-color: #b6cbd9; box-shadow: var(--shadow); }
 .empty-state { padding: 25px 18px; color: #8593a2; text-align: center; font-size: 12px; }
 .empty-state strong { display: block; margin-bottom: 4px; color: #526477; }
 .critical-list { padding: 0 18px 12px; }
+.priority-list .critical-item { min-height: 58px; }
+.priority-list .critical-name small { line-height: 1.4; }
+.focus-item .pill { flex: 0 0 auto; }
 .critical-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid #edf1f4; }
 .critical-name { min-width: 0; display: grid; gap: 3px; }
 .critical-name button { overflow: hidden; padding: 0; border: 0; background: none; color: #263a4d; text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 700; }
@@ -371,7 +374,7 @@ button.metric-card:hover { border-color: #b6cbd9; box-shadow: var(--shadow); }
 .filter-select { width: auto; min-width: 145px; padding: 0 28px 0 10px; }
 .result-count { margin-left: auto; color: #7e8c9a; font-size: 10px; }
 .table-wrap { width: 100%; overflow-x: auto; border-top: 1px solid #e9eef2; }
-.record-table { width: 100%; min-width: 1020px; border-collapse: collapse; }
+.record-table { width: 100%; min-width: 1200px; border-collapse: collapse; }
 .record-table th { padding: 11px 12px; background: #f8fafc; color: #758497; text-align: left; white-space: nowrap; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .record-table th.date-heading, .record-table td.date-cell { padding-right: 8px; padding-left: 8px; white-space: nowrap; }
 .record-table th:first-child, .record-table td:first-child { padding-left: 19px; }
@@ -382,7 +385,14 @@ button.metric-card:hover { border-color: #b6cbd9; box-shadow: var(--shadow); }
 .record-id { color: #3377a3; font-weight: 750; }
 .material-cell { min-width: 160px; }
 .material-cell strong { display: block; color: #32485d; font-size: 11px; }
+.record-link { display: block; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
+.record-link:hover strong { color: var(--blue); text-decoration: underline; }
+.record-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .material-cell small { display: block; margin-top: 3px; color: #8a97a5; font-size: 9px; }
+.next-step-cell { min-width: 170px; }
+.next-step-cell strong { display: block; color: #34495c; font-size: 10px; }
+.next-step-cell small { display: block; margin-top: 4px; color: #7e8c9a; font-size: 9px; line-height: 1.4; }
+.next-step-overdue { color: #a4433e; font-weight: 800; }
 .table-actions { display: flex; gap: 6px; }
 .small-action { padding: 5px 7px; border: 1px solid #dfe7ed; border-radius: 5px; background: white; color: #597083; font-size: 9px; font-weight: 700; }
 .small-action:hover { border-color: #9fb5c5; color: #24658d; }
@@ -409,8 +419,32 @@ button.metric-card:hover { border-color: #b6cbd9; box-shadow: var(--shadow); }
 .dialog::backdrop { background: rgb(12 30 48 / 52%); backdrop-filter: blur(2px); }
 .dialog-record form { padding: 24px 26px 22px; }
 .dialog-import { width: min(720px, calc(100vw - 28px)); padding: 24px 26px 22px; }
+.dialog-details { width: min(700px, calc(100vw - 28px)); padding: 24px 26px 22px; }
 .dialog-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
 .dialog-heading h2 { margin: 5px 0 0; color: var(--navy); font-size: 21px; letter-spacing: -.03em; }
+.detail-record-id { margin: 5px 0 0; color: #7a8795; font-size: 10px; }
+.detail-statuses { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 17px 0; color: #778596; font-size: 10px; }
+.detail-statuses > span { display: inline-flex; align-items: center; gap: 6px; }
+.next-step-card { display: grid; gap: 5px; margin: 16px 0 20px; padding: 14px 16px; border: 1px solid #d5e5ee; border-radius: 9px; background: #f3f8fb; }
+.next-step-card.overdue { border-color: #efc5c0; background: #fff7f5; }
+.next-step-card .eyebrow { margin: 0; color: #668098; }
+.next-step-card strong { color: #263c51; font-size: 15px; }
+.next-step-card > span { color: #647487; font-size: 10px; }
+.next-step-card.overdue > span { color: #a4433e; }
+.process-section h3 { margin: 0 0 10px; color: #34495d; font-size: 12px; }
+.process-stage-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.process-stage { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; min-height: 54px; }
+.process-stage:not(:last-child)::after { position: absolute; top: 13px; bottom: -3px; left: 6px; width: 2px; background: #e4eaf0; content: ""; }
+.process-stage-marker { z-index: 1; width: 14px; height: 14px; margin-top: 3px; border: 2px solid #cbd5df; border-radius: 50%; background: white; }
+.process-stage.complete .process-stage-marker { border-color: #2b897d; background: #2b897d; }
+.process-stage.current .process-stage-marker { border-color: #d78a28; background: #fff3df; }
+.process-stage.skipped .process-stage-marker { border-style: dashed; }
+.process-stage > div { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 3px 8px; padding-bottom: 12px; }
+.process-stage > div > strong { color: #354a5e; font-size: 10px; }
+.process-stage .pill { justify-self: start; }
+.process-stage small { grid-column: 1 / -1; color: #7a8795; font-size: 9px; }
+.detail-warnings { margin-top: 12px; padding: 11px 13px; border-radius: 7px; background: #fff8eb; color: #785b2b; font-size: 10px; }
+.detail-warnings ul { display: grid; gap: 4px; margin: 7px 0 0; padding-left: 18px; }
 .dialog-close { width: 30px; height: 30px; border: 0; border-radius: 7px; background: #f4f6f8; color: #607387; font-size: 22px; line-height: 1; }
 .dialog-close:hover { background: #e9eef2; }
 .dialog-intro { margin: 8px 0 18px; color: #7a8795; font-size: 11px; }
@@ -493,5 +527,5 @@ button.metric-card:hover { border-color: #b6cbd9; box-shadow: var(--shadow); }
   .event-type { display: none; }
   .form-grid { grid-template-columns: 1fr; }
   .field-wide { grid-column: auto; }
-  .dialog-record form, .dialog-import { padding: 20px 17px 17px; }
+  .dialog-record form, .dialog-import, .dialog-details { padding: 20px 17px 17px; }
 }
