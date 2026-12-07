@@ -197,3 +197,9 @@
 - **What they asked:** Commit these changes and push them to GitHub. (tagged `Final_project/prompts.md`)
 - **What changed:** Committed the pending nested project prompt-log updates and pushed the commit to GitHub.
 - **Worked:** Yes; the requested commit was pushed to GitHub.
+
+## 2026-12-07 10:07
+- **Who:** hjtobler
+- **What they asked:** have you committed all changed made in this session (tagged `Final_project/app.js`)
+- **What changed:** Checked the latest local and remote commits and identified remaining untracked project files.
+- **Worked:** Partly; app and prompt-log changes are committed and pushed, but untracked files remain.
