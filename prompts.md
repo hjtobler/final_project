@@ -191,3 +191,9 @@
 - **What they asked:** go ahead and fix those bugs
 - **What changed:** Fixed stored-record lead-time validation and fractional-month order-by calculations; recorded focused regression results.
 - **Worked:** Yes; invalid lead times were rejected and the month-end calculations matched the spec.
+
+## 2026-12-07 10:05
+- **Who:** hjtobler
+- **What they asked:** Commit these changes and push them to GitHub. (tagged `Final_project/prompts.md`)
+- **What changed:** Committed the pending nested project prompt-log updates and pushed the commit to GitHub.
+- **Worked:** Yes; the requested commit was pushed to GitHub.

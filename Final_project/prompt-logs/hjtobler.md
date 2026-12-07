@@ -222,3 +222,14 @@
 
 **Summary of response:** Fixed stored-record validation so missing or blank lead times are rejected, and corrected fractional calendar-month calculations to use the preceding calendar month's full length. Verified invalid and valid lead-time cases and month-end dates in the browser.
 **Files changed:** `Final_project/app.js`, `Final_project/02_validation/README.md`, `Final_project/prompt-logs/hjtobler.md`, `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 10:05 (local time)
+**Prompt:**
+> Commit these changes and push them to GitHub.
+>
+> <tagged_files>
+> * c:\Users\jackt\Downloads\CCE 270\Final_project\Final_project\prompts.md (290 lines)
+> </tagged_files>
+
+**Summary of response:** Committed the requested nested project prompt-log changes and pushed them to GitHub.
+**Files changed:** `Final_project/prompts.md`, `Final_project/prompt-logs/hjtobler.md`, `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`

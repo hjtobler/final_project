@@ -231,32 +231,20 @@
 ## 2026-12-07 08:47
 - **Who:** hjtobler
 - **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
-- **What changed:** Pulled 20 commits from GitHub, summarized the app, data, and validation updates, and preserved a pre-existing nested prompt-log edit.
-- **Worked:** Yes; `main` was fast-forwarded to `0d0a629`.
+- **What changed:** Fast-forwarded `main` to `0d0a629` after preserving a pre-existing edit to the nested `Final_project/prompts.md`; summarized the app, dataset, hot-item, schedule, and procurement-log updates.
+- **Worked:** Yes; the local branch now tracks `origin/main`.
 
 ## 2026-12-07 08:47
 - **Who:** hjtobler
-- **What they asked:** can we make it so that when I click on the item, I can see where it is in the procurement process? like it has a status column that shows the next step and the required date for that next step?
-- **What changed:** Added clickable procurement-process details and a log column showing the next step and its target date.
-- **Worked:** Yes; the details and target dates were checked in the browser.
+- **What they asked:** Make a procurement item clickable to show its process status, next step, and required date.
+- **What changed:** Added clickable process details, milestone status/date summaries, and a next-step/target-date column to the procurement log; documented the behavior in the spec.
+- **Worked:** Yes; verified details for submittal and ordered records in the browser.
 
 ## 2026-12-07 08:56
 - **Who:** hjtobler
-- **What they asked:** could you make a section in the overview that shows the materials in procurement that we should focus on soonest? almost like a prioritizer section
-- **What changed:** Added a focus-next overview queue, ranked overdue items first and then by target date, with hot and critical-path records breaking ties.
-- **Worked:** Yes; browser validation confirmed the ordering and that completed records are excluded.
-
-## 2026-12-07 09:10
-- **Who:** hjtobler
-- **What they asked:** add my prompts from this session to the prompts.md file. also make sure that from now on every time I ask you something it adds the prompt to the prompts.md file in the format of the other ones in it already
-- **What changed:** Added all four December 7 requests from this session to the project prompt log and documented that future requests should be recorded there as well as in the workspace log.
-- **Worked:** Yes; the session prompts are recorded in the existing format.
-
-## 2026-12-07 09:13
-- **Who:** hjtobler
-- **What they asked:** ask me questions about how I want the aesthetics of the website to be. I dont want it to look like every other ai generated website. I want it to look professional and clean
-- **What changed:** Requested design preferences for the visual direction, palette, typography, density, and distinctive details before changing the UI.
-- **Worked:** In progress; awaiting the user's design preferences.
+- **What they asked:** Add an overview section that prioritizes procurement materials needing attention soonest.
+- **What changed:** Added a five-item focus queue that sorts overdue steps first, then dated steps by target date, with hot and critical-path tie-breakers; records without target dates follow dated items.
+- **Worked:** Yes; browser validation showed overdue items ahead of upcoming targets and excluded completed records.
 
 ## 2026-12-07 09:28
 - **Who:** hjtobler
@@ -299,3 +287,9 @@
 - **What they asked:** go ahead and fix those bugs
 - **What changed:** Fixed required lead-time validation for stored records and corrected fractional-month order-by calculations; added focused regression results to validation notes.
 - **Worked:** Yes; browser checks rejected invalid lead times and produced the expected leap-year and month-end dates.
+
+## 2026-12-07 10:05
+- **Who:** hjtobler
+- **What they asked:** Commit these changes and push them to GitHub. (tagged `Final_project/prompts.md`)
+- **What changed:** Committed the pending nested project prompt-log updates and pushed the commit to GitHub.
+- **Worked:** Yes; the commit was pushed to `origin/main`.
