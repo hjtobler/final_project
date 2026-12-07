@@ -173,3 +173,9 @@
 - **What they asked:** has this been updated (tagged `Final_project/prompt-logs/hjtobler.md`)
 - **What changed:** Checked the tagged nested personal prompt log against the workspace log and project prompt history.
 - **Worked:** Yes; the tagged file is still current only through December 3.
+
+## 2026-12-07 09:50
+- **Who:** hjtobler
+- **What they asked:** update hjtobler.md (tagged `Final_project/prompt-logs/hjtobler.md`)
+- **What changed:** Appended the missing December 7 prompt history to the tagged nested personal prompt log.
+- **Worked:** Yes; the nested file now includes the December 7 requests and responses.

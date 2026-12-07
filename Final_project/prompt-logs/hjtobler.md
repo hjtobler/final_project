@@ -126,3 +126,81 @@
 
 **Summary of response:** Wrote a concise first-version procurement-app specification with the agreed pages, user-entered schedule relationships and calculated critical path/float, urgency rules, CSV import/export, and no persistent storage. Left detailed calculations, field formats, mobile behavior, and validation cases for later elaboration.
 **Files changed:** `Final_project/spec.md`, `Final_project/prompts.md`, `Final_project/prompt-logs/hjtobler.md`
+
+## 2026-12-07 08:47 (local time)
+**Prompt:**
+> Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
+
+**Summary of response:** Fast-forwarded `main` to `0d0a629` after pulling 20 commits and summarized teammate updates to the app, data, and validation files.
+**Files changed:** `Final_project/app.js`, `Final_project/index.html`, `Final_project/spec.md`, `Final_project/styles.css`, `Final_project/01_data/`, `Final_project/02_validation/`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 08:47 (local time)
+**Prompt:**
+> can we make it so that when I click on the item, I can see where it is in the procurement process? like it has a status column that shows the next step and the required date for that next step?
+
+**Summary of response:** Added clickable procurement-process details and a log column showing the next step and its target date; checked the details in the browser.
+**Files changed:** `Final_project/app.js`, `Final_project/index.html`, `Final_project/styles.css`, `Final_project/spec.md`, `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 08:56 (local time)
+**Prompt:**
+> could you make a section in the overview that shows the materials in procurement that we should focus on soonest? almost like a prioritizer section
+
+**Summary of response:** Added a five-item focus queue that prioritizes overdue steps and then upcoming targets, with hot and critical-path records as tie-breakers. Verified its ordering and exclusion of completed items in the browser.
+**Files changed:** `Final_project/app.js`, `Final_project/styles.css`, `Final_project/spec.md`, `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 09:10 (local time)
+**Prompt:**
+> add my prompts from this session to the prompts.md file. also make sure that from now on every time I ask you something it adds the prompt to the prompts.md file in the format of the other ones in it already
+
+**Summary of response:** Backfilled the December 7 requests into the project prompt log and documented the ongoing prompt-logging requirement.
+**Files changed:** `Final_project/prompts.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 09:13 (local time)
+**Prompt:**
+> ask me questions about how I want the aesthetics of the website to be. I dont want it to look like every other ai generated website. I want it to look professional and clean
+
+**Summary of response:** Asked focused questions about the visual direction, palette, typography, information density, and distinctive details before making style changes.
+**Files changed:** `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 09:28 (local time)
+**Prompt:**
+> visual_direction=field_log, palette=I want a combination of light tan and emerald green for some of the buttons and other other good accent colors, density=balanced, typography=humanist_sans, distinctive_details=Small material/category accents, Minimal decoration and no gradients or glass effects, references=
+
+**Summary of response:** Recorded the user's construction field-log direction, light tan and emerald palette, balanced density, humanist sans typography, small material accents, and minimal decoration.
+**Files changed:** `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 09:33 (local time)
+**Prompt:**
+> preserve_append_only
+
+**Summary of response:** Preserved the pending edits in the nested project prompt log and continued by appending new entries only.
+**Files changed:** `Final_project/prompts.md`
+
+## 2026-12-07 09:37 (local time)
+**Prompt:**
+> now change the fonts to be more modernized but very readable
+
+**Summary of response:** Applied the approved field-log styling, modern humanist system-font stack, and larger text in dense procurement-log areas. Verified the overview, log, process details, and schedule screens in the browser.
+**Files changed:** `Final_project/styles.css`, `Final_project/spec.md`, `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 09:44 (local time)
+**Prompt:**
+> has this been updated
+>
+> <tagged_files>
+> * c:\Users\jackt\Downloads\CCE 270\Final_project\Final_project\prompt-logs\hjtobler.md (129 lines)
+> </tagged_files>
+
+**Summary of response:** Compared the tagged nested personal log with the workspace personal log and confirmed the tagged file had not received the December 7 styling prompts.
+**Files changed:** `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 09:50 (local time)
+**Prompt:**
+> update hjtobler.md
+>
+> <tagged_files>
+> * c:\Users\jackt\Downloads\CCE 270\Final_project\Final_project\prompt-logs\hjtobler.md (129 lines)
+> </tagged_files>
+
+**Summary of response:** Appended the missing December 7 request history to the tagged nested personal prompt log, including this request.
+**Files changed:** `Final_project/prompt-logs/hjtobler.md`, `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`

@@ -281,3 +281,9 @@
 - **What they asked:** has this been updated (tagged `Final_project/prompt-logs/hjtobler.md`)
 - **What changed:** Compared the tagged nested personal log with the workspace personal log and recent project prompt entries.
 - **Worked:** Yes; confirmed the tagged nested personal log has not been updated with the December 7 styling prompts.
+
+## 2026-12-07 09:50
+- **Who:** hjtobler
+- **What they asked:** update hjtobler.md (tagged `Final_project/prompt-logs/hjtobler.md`)
+- **What changed:** Backfilled the missing December 7 prompts and responses into the tagged nested personal log.
+- **Worked:** Yes; the nested log now includes the December 7 project work and this request.
