@@ -275,3 +275,9 @@
 - **What they asked:** now change the fonts to be more modernized but very readable
 - **What changed:** Applied the approved field-log theme and a modern humanist system-font stack, with modest type-size increases in the dense procurement log.
 - **Worked:** Yes; the overview, procurement log, process details, and schedule screens were checked in the browser.
+
+## 2026-12-07 09:44
+- **Who:** hjtobler
+- **What they asked:** has this been updated (tagged `Final_project/prompt-logs/hjtobler.md`)
+- **What changed:** Compared the tagged nested personal log with the workspace personal log and recent project prompt entries.
+- **Worked:** Yes; confirmed the tagged nested personal log has not been updated with the December 7 styling prompts.
