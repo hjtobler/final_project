@@ -257,3 +257,21 @@
 - **What they asked:** ask me questions about how I want the aesthetics of the website to be. I dont want it to look like every other ai generated website. I want it to look professional and clean
 - **What changed:** Requested design preferences for the visual direction, palette, typography, density, and distinctive details before changing the UI.
 - **Worked:** In progress; awaiting the user's design preferences.
+
+## 2026-12-07 09:28
+- **Who:** hjtobler
+- **What they asked:** visual_direction=field_log, palette=I want a combination of light tan and emerald green for some of the buttons and other other good accent colors, density=balanced, typography=humanist_sans, distinctive_details=Small material/category accents, Minimal decoration and no gradients or glass effects, references=
+- **What changed:** Recorded the requested field-log visual direction, palette, typography, density, and details.
+- **Worked:** Yes; the visual preferences were carried forward into the app styling.
+
+## 2026-12-07 09:33
+- **Who:** hjtobler
+- **What they asked:** preserve_append_only
+- **What changed:** Preserved the existing uncommitted prompt-log edits and appended new entries without altering them.
+- **Worked:** Yes; the existing edits remain intact.
+
+## 2026-12-07 09:37
+- **Who:** hjtobler
+- **What they asked:** now change the fonts to be more modernized but very readable
+- **What changed:** Applied the approved field-log theme and a modern humanist system-font stack, with modest type-size increases in the dense procurement log.
+- **Worked:** Yes; the overview, procurement log, process details, and schedule screens were checked in the browser.

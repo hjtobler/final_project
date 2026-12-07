@@ -155,3 +155,15 @@
 - **What they asked:** Selected a construction field-log direction, tan and emerald palette, balanced density, humanist sans typography, small material accents, and minimal decoration.
 - **What changed:** Recorded the aesthetic direction. Styling is pending clarification about an existing uncommitted edit to the nested prompt log.
 - **Worked:** In progress; no styling changes made yet.
+
+## 2026-12-07 09:33
+- **Who:** hjtobler
+- **What they asked:** preserve_append_only
+- **What changed:** Preserved the existing uncommitted changes to the nested prompt log and appended only new entries.
+- **Worked:** Yes; existing edits were left untouched.
+
+## 2026-12-07 09:37
+- **Who:** hjtobler
+- **What they asked:** now change the fonts to be more modernized but very readable
+- **What changed:** Applied the approved warm field-log visual style and modernized the app typography with a readable humanist system-font stack.
+- **Worked:** Yes; verified the overview, procurement log, process dialog, and schedule views in the browser.

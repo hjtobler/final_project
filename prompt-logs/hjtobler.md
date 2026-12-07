@@ -198,3 +198,17 @@
 
 **Summary of response:** Recorded the selected field-log direction, light tan and emerald palette, balanced density, humanist sans type, small material accents, and minimal decoration. Styling is paused briefly to clarify an existing uncommitted prompt-log edit.
 **Files changed:** `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 09:33 (local time)
+**Prompt:**
+> preserve_append_only
+
+**Summary of response:** Preserved the existing uncommitted changes in the nested project prompt log and appended new entries without modifying the existing content.
+**Files changed:** `Final_project/prompts.md`
+
+## 2026-12-07 09:37 (local time)
+**Prompt:**
+> now change the fonts to be more modernized but very readable
+
+**Summary of response:** Applied the approved field-log palette and a modern humanist system-font stack, and increased the smallest procurement-log text sizes for readability. Checked the overview, procurement log, process dialog, and schedule views in the browser.
+**Files changed:** `Final_project/styles.css`, `Final_project/spec.md`, `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`

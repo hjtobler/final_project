@@ -145,4 +145,7 @@ Project engineers and project managers are the intended users. Either may add, e
 4. **Procurement log:** the source of truth for records and the controls for adding, editing, removing, searching, sorting, and filtering them.
 
 ### Data structure and flow
-The app is a desktop web app. Users may enter records manually or import a CSV file; the other screens display data from the current procurement log. The project is saved in the current browser on the same device, with JSON backup/restore. CSV is used for record import and export, not as the app's persistent storage format. Navigation and page data flow are defined in [the Phase 1 planning note](../00_planning/phase-1-navigation.md); detailed visual layout remains open for later design.
+The app is a desktop web app. Users may enter records manually or import a CSV file; the other screens display data from the current procurement log. The project is saved in the current browser on the same device, with JSON backup/restore. CSV is used for record import and export, not as the app's persistent storage format. Navigation and page data flow are defined in [the Phase 1 planning note](../00_planning/phase-1-navigation.md).
+
+### Visual direction
+Use a professional, clean construction field-log aesthetic with balanced information density. Use light tan surfaces with emerald-green accents, a modern, readable humanist sans-serif, and small material/category accents. Keep decoration minimal and avoid gradients and glass effects while preserving clear contrast for status colors.
