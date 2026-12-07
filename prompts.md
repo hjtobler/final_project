@@ -185,3 +185,9 @@
 - **What they asked:** is our app fully functioning? does it have any bugs? (tagged `Final_project/app.js`)
 - **What changed:** Reviewed the app against the spec and ran browser smoke and targeted CSV/date checks; found two edge cases.
 - **Worked:** Yes; identified a malformed-backup validation gap and a month-end fractional order-by discrepancy.
+
+## 2026-12-07 10:01
+- **Who:** hjtobler
+- **What they asked:** go ahead and fix those bugs
+- **What changed:** Fixed stored-record lead-time validation and fractional-month order-by calculations; recorded focused regression results.
+- **Worked:** Yes; invalid lead times were rejected and the month-end calculations matched the spec.

@@ -181,9 +181,8 @@ function subtractCalendarMonths(date, amount) {
   const wholeMonthDate = addMonthsClamped(date, -wholeMonths);
   if (fractionalMonth === 0) return wholeMonthDate;
 
-  const priorMonthDate = addMonthsClamped(wholeMonthDate, -1);
-  const daysInMonthSpan = dayDifference(dateToIso(priorMonthDate), dateToIso(wholeMonthDate));
-  return addDays(wholeMonthDate, -Math.ceil(daysInMonthSpan * fractionalMonth));
+  const daysInPrecedingMonth = new Date(wholeMonthDate.getFullYear(), wholeMonthDate.getMonth(), 0).getDate();
+  return addDays(wholeMonthDate, -Math.ceil(daysInPrecedingMonth * fractionalMonth));
 }
 
 function isValidStatus(value, choices) {
@@ -383,7 +382,9 @@ function validateStoredRecord(record) {
   if (!record || typeof record !== "object" || Array.isArray(record)) return ["Record must be an object."];
   if (!String(record.schedule_id ?? "").trim()) errors.push("Schedule ID is required.");
   if (!String(record.material_name ?? "").trim()) errors.push("Material name is required.");
-  if (!Number.isFinite(Number(record.lead_time_months)) || Number(record.lead_time_months) < 0) {
+  const leadTime = record.lead_time_months;
+  const hasLeadTime = typeof leadTime === "number" || (typeof leadTime === "string" && leadTime.trim() !== "");
+  if (!hasLeadTime || !Number.isFinite(Number(leadTime)) || Number(leadTime) < 0) {
     errors.push("Lead time must be a nonnegative number of calendar months.");
   }
   if (!isValidStatus(record.submittal_status, SUBMITTAL_STATUSES)) errors.push("Submittal status is missing or unsupported.");

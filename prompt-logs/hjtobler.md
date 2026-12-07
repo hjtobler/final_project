@@ -245,3 +245,10 @@
 
 **Summary of response:** Compared the app with the spec and validation notes, checked editor diagnostics, and ran browser smoke and targeted import/date checks. Found two edge-case bugs; no source changes were made.
 **Files changed:** `Final_project/prompt-logs/hjtobler.md`, `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 10:01 (local time)
+**Prompt:**
+> go ahead and fix those bugs
+
+**Summary of response:** Fixed stored-record validation so missing or blank lead times are rejected, and corrected fractional calendar-month calculations to use the preceding calendar month's full length. Verified invalid and valid lead-time cases and month-end dates in the browser.
+**Files changed:** `Final_project/app.js`, `Final_project/02_validation/README.md`, `Final_project/prompt-logs/hjtobler.md`, `Final_project/prompts.md`, `prompts.md`, `prompt-logs/hjtobler.md`
