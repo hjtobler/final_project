@@ -179,3 +179,9 @@
 - **What they asked:** update hjtobler.md (tagged `Final_project/prompt-logs/hjtobler.md`)
 - **What changed:** Appended the missing December 7 prompt history to the tagged nested personal prompt log.
 - **Worked:** Yes; the nested file now includes the December 7 requests and responses.
+
+## 2026-12-07 09:55
+- **Who:** hjtobler
+- **What they asked:** is our app fully functioning? does it have any bugs? (tagged `Final_project/app.js`)
+- **What changed:** Reviewed the app against the spec and ran browser smoke and targeted CSV/date checks; found two edge cases.
+- **Worked:** Yes; identified a malformed-backup validation gap and a month-end fractional order-by discrepancy.

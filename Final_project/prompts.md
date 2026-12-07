@@ -287,3 +287,9 @@
 - **What they asked:** update hjtobler.md (tagged `Final_project/prompt-logs/hjtobler.md`)
 - **What changed:** Backfilled the missing December 7 prompts and responses into the tagged nested personal log.
 - **Worked:** Yes; the nested log now includes the December 7 project work and this request.
+
+## 2026-12-07 09:55
+- **Who:** hjtobler
+- **What they asked:** is our app fully functioning? does it have any bugs? (tagged `Final_project/app.js`)
+- **What changed:** Compared the app with the spec, checked diagnostics, and ran browser smoke plus targeted import/date checks; identified two edge-case bugs.
+- **Worked:** Yes; no page errors occurred during navigation, but backup lead-time validation and fractional month-end order-by issues remain.
