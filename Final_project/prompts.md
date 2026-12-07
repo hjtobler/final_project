@@ -251,3 +251,9 @@
 - **What they asked:** add my prompts from this session to the prompts.md file. also make sure that from now on every time I ask you something it adds the prompt to the prompts.md file in the format of the other ones in it already
 - **What changed:** Added all four December 7 requests from this session to the project prompt log and documented that future requests should be recorded there as well as in the workspace log.
 - **Worked:** Yes; the session prompts are recorded in the existing format.
+
+## 2026-12-07 09:13
+- **Who:** hjtobler
+- **What they asked:** ask me questions about how I want the aesthetics of the website to be. I dont want it to look like every other ai generated website. I want it to look professional and clean
+- **What changed:** Requested design preferences for the visual direction, palette, typography, density, and distinctive details before changing the UI.
+- **Worked:** In progress; awaiting the user's design preferences.

@@ -143,3 +143,9 @@
 - **What they asked:** Add this session's prompts to `prompts.md` and ensure future requests are logged there in its existing format.
 - **What changed:** Backfilled the December 7 session prompts into the nested project log and documented the ongoing logging requirement.
 - **Worked:** Yes; the project log and workspace log now both capture requests.
+
+## 2026-12-07 09:13
+- **Who:** hjtobler
+- **What they asked:** Ask me questions about how I want the website aesthetics to be; I want it to look professional and clean, not like every other AI-generated website.
+- **What changed:** Prepared a focused set of questions about visual direction, palette, typography, information density, and references.
+- **Worked:** In progress; waiting for design preferences before styling changes.
