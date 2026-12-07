@@ -137,3 +137,9 @@
 - **What they asked:** Add an overview section that prioritizes procurement materials needing attention soonest.
 - **What changed:** Added a five-item focus queue that sorts overdue steps first, then dated steps by target date, with hot and critical-path tie-breakers; records without target dates follow dated items.
 - **Worked:** Yes; browser validation showed overdue items ahead of upcoming targets and excluded completed records.
+
+## 2026-12-07 09:10
+- **Who:** hjtobler
+- **What they asked:** Add this session's prompts to `prompts.md` and ensure future requests are logged there in its existing format.
+- **What changed:** Backfilled the December 7 session prompts into the nested project log and documented the ongoing logging requirement.
+- **Worked:** Yes; the project log and workspace log now both capture requests.

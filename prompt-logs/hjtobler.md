@@ -177,3 +177,10 @@
 
 **Summary of response:** Added a five-item overview focus queue ranked by overdue status and next target date, using hot-cost and critical-path status for ties; undated next steps appear after dated steps. Verified the ordering and completed-record exclusion in the browser.
 **Files changed:** `Final_project/app.js`, `Final_project/styles.css`, `Final_project/spec.md`, `prompts.md`, `prompt-logs/hjtobler.md`
+
+## 2026-12-07 09:10 (local time)
+**Prompt:**
+> add my prompts from this session to the prompts.md file. also make sure that from now on every time I ask you something it adds the prompt to the prompts.md file in the format of the other ones in it already
+
+**Summary of response:** Added the four December 7 prompts from this conversation to the nested project `prompts.md`, added this request to the workspace prompt log, and made the dual-log requirement explicit for future turns.
+**Files changed:** `Final_project/prompts.md`, `AGENTS.md`, `prompts.md`, `prompt-logs/hjtobler.md`

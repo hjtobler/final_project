@@ -227,3 +227,27 @@
 - **What they asked:** Confirmed the proposed hot-cost milestones, overdue behavior, and 4-day window for lead times of one month or less.
 - **What changed:** Updated the specification and app so hot cost items require critical-path status plus an incomplete milestone due within the lead-time-based window.
 - **Worked:** Implementation and regression validation are in progress.
+
+## 2026-12-07 08:47
+- **Who:** hjtobler
+- **What they asked:** Pull the latest changes from GitHub and summarize what my teammates changed since my last session.
+- **What changed:** Pulled 20 commits from GitHub, summarized the app, data, and validation updates, and preserved a pre-existing nested prompt-log edit.
+- **Worked:** Yes; `main` was fast-forwarded to `0d0a629`.
+
+## 2026-12-07 08:47
+- **Who:** hjtobler
+- **What they asked:** can we make it so that when I click on the item, I can see where it is in the procurement process? like it has a status column that shows the next step and the required date for that next step?
+- **What changed:** Added clickable procurement-process details and a log column showing the next step and its target date.
+- **Worked:** Yes; the details and target dates were checked in the browser.
+
+## 2026-12-07 08:56
+- **Who:** hjtobler
+- **What they asked:** could you make a section in the overview that shows the materials in procurement that we should focus on soonest? almost like a prioritizer section
+- **What changed:** Added a focus-next overview queue, ranked overdue items first and then by target date, with hot and critical-path records breaking ties.
+- **Worked:** Yes; browser validation confirmed the ordering and that completed records are excluded.
+
+## 2026-12-07 09:10
+- **Who:** hjtobler
+- **What they asked:** add my prompts from this session to the prompts.md file. also make sure that from now on every time I ask you something it adds the prompt to the prompts.md file in the format of the other ones in it already
+- **What changed:** Added all four December 7 requests from this session to the project prompt log and documented that future requests should be recorded there as well as in the workspace log.
+- **Worked:** Yes; the session prompts are recorded in the existing format.
