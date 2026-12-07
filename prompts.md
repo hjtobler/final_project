@@ -149,3 +149,9 @@
 - **What they asked:** Ask me questions about how I want the website aesthetics to be; I want it to look professional and clean, not like every other AI-generated website.
 - **What changed:** Prepared a focused set of questions about visual direction, palette, typography, information density, and references.
 - **Worked:** In progress; waiting for design preferences before styling changes.
+
+## 2026-12-07 09:28
+- **Who:** hjtobler
+- **What they asked:** Selected a construction field-log direction, tan and emerald palette, balanced density, humanist sans typography, small material accents, and minimal decoration.
+- **What changed:** Recorded the aesthetic direction. Styling is pending clarification about an existing uncommitted edit to the nested prompt log.
+- **Worked:** In progress; no styling changes made yet.
