@@ -515,3 +515,9 @@
 - **What they asked:** Reassess the project after the repository cleanup and report how the team did.
 - **What changed:** Rechecked the flattened repository, README and screenshots, validation records, individual prompt-log dates, and commit identities against the class requirements and rubric.
 - **Worked:** Yes; the README/layout gaps are closed. Remaining evidence gaps are live Pages deployment, GitHub collaborators, and misconfigured historical commit identities.
+
+## 2026-12-07 23:52
+- **Who:** LandonC-26
+- **What they asked:** Asked why the teamwork and commit-history rubric estimate was low.
+- **What changed:** Explained that the estimate reflected uneven and partially misattributed Git commit identities, not a conclusion about actual effort, and clarified how the prompt logs and contribution report affect the evidence.
+- **Worked:** Yes; the estimate was tied to specific repository evidence and its limitations.
