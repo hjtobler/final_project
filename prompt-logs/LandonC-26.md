@@ -46,3 +46,46 @@
 
 **Summary of response:** Pulled `origin/main` from `0d0a629` through `5889027` and summarized the procurement focus queue/process details, visual refresh, and validation fixes.
 **Files changed:** `prompt-logs/LandonC-26.md`, `prompts.md`
+
+## 2026-12-07 23:25
+**Prompt:**
+> here are the requirements for this class project:
+>
+> ## What Your Project Must Include
+>
+> - **A working app,** built as the web app or desktop app your spec describes.
+> - **Substance:** The app must do real work for its users, such as calculating, simulating, mapping, scheduling, tracking, or managing something. A page that only shows fixed information is not enough.
+> - **A final spec** (`spec.md`) updated to match what you actually built, including the Validation plan section from Part 1.
+> - **Documentation:** A `README.md` at the top of the repository with:
+>   - What the app does and who it is for
+>   - How to use it, with at least two screenshots
+>   - How to run it: the GitHub Pages address, or the packages to install and the command to start it
+>   - A report of how each team member contributed
+>   - Links to any outside resources and data sources you used
+> - **Prompt logs** (`prompt-logs/`), one per team member, kept by the agent throughout the project
+> - **A GitHub repository** containing all of the above, with every team member added as a collaborator
+>
+>
+> How did we do as a team and what are we missing?
+>
+>
+> Also here is a rubric to use:
+>
+>
+> |                                                                              **Item**                                                                             | **Points Possible** |
+> | :---------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------: |
+> |                                                       App works as described in the final spec, without bugs                                                      |          19         |
+> |                                                           Substance: the real, useful work the app does                                                           |          10         |
+> |                                                                  Final spec, with validation plan                                                                 |          10         |
+> |                                Validation: prompt logs and presentation show the team ran the validation plan and fixed what failed                               |          15         |
+> |                                                        README: description, usage, screenshots, how to run                                                        |          6          |
+> | Prompt logs: one per team member in `prompt-logs/`, complete through the project, in the required format (date and time, verbatim prompt, summary, files changed) |          5          |
+> |                                                                           **Teamwork:**                                                                           |                     |
+> |                                        Commit history and prompt log show every team member working throughout the project                                        |          10         |
+> |                                                             Report of each team member's contribution                                                              |          5          |
+> |                                                  Presentation and demo (5 of these points are for being present)                                                  |          10         |
+> |                                                                           TA wow factor                                                                           |          10         |
+> |                                                                             **Total**                                                                             |         100         |
+>
+**Summary of response:** Compared the repository layout, app/spec/validation files, screenshots, prompt logs, and commit authors with the class requirements. Identified documentation, repository-root placement, team contribution evidence, prompt-log coverage, presentation evidence, and collaborator verification gaps.
+**Files changed:** `prompt-logs/LandonC-26.md`, `prompts.md`, `Final_project/prompts.md`
