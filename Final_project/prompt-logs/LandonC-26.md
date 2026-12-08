@@ -161,3 +161,45 @@
 
 **Summary of response:** Implemented the confirmed hot-cost rule: critical-path status plus an incomplete milestone due within the lead-time-based window, including overdue milestones. Updated the specification and app labels, overview, and procurement-log filters.
 **Files changed:** `Final_project/spec.md`, `Final_project/app.js`, `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`
+
+## 2026-12-07 23:15 (local time)
+**Prompt:**
+> i need to do this: **Landon — Acceptance testing and refinement:** Run the acceptance, invalid-input, regression, and capacity checks in this spec, including CSV/JSON workflows and up to 250 records. Record results in `02_validation/`, coordinate visual polish with Jack, and route defects to the phase owner. **Done when** required checks pass with no lost records or silent import failures. &#x20; 
+
+**Summary of response:** Reviewed the project spec and fixtures and pulled the latest changes. The initial session lacked browser controls and a usable Node command, so the full interactive checks did not run at that point.
+**Files changed:** none
+
+## 2026-12-07 23:15 (local time)
+**Prompt:**
+> what do i need to do so you can properly do your job?
+
+**Summary of response:** Explained that project details were sufficient and identified the missing browser testing setup as the blocker.
+**Files changed:** none
+
+## 2026-12-07 23:15 (local time)
+**Prompt:**
+> okay make Node.js adn browser test runner availble.
+
+**Summary of response:** Installed Node.js LTS and Playwright in the project. The bundled browser download was rejected by approval review, so I used the already-installed Chrome browser instead.
+**Files changed:** `Final_project/package.json`, `Final_project/package-lock.json`
+
+## 2026-12-07 23:15 (local time)
+**Prompt:**
+> its done
+
+**Summary of response:** Confirmed Node.js was installed under Program Files and continued using its full path because the shell had not refreshed `PATH`.
+**Files changed:** none
+
+## 2026-12-07 23:15 (local time)
+**Prompt:**
+> is there an easier or simpler way?
+
+**Summary of response:** Suggested configuring Playwright to use the existing Chrome installation instead of downloading another browser.
+**Files changed:** none
+
+## 2026-12-07 23:15 (local time)
+**Prompt:**
+> okay do that
+
+**Summary of response:** Configured Playwright to launch installed Chrome, added a local app server and smoke test, and verified the Procurement Overview title and visible Overview heading. The test passed.
+**Files changed:** `Final_project/.gitignore`, `Final_project/package.json`, `Final_project/package-lock.json`, `Final_project/playwright.config.js`, `Final_project/test-server.js`, `Final_project/tests/smoke.spec.js`, `Final_project/02_validation/browser-testing.md`, `Final_project/prompts.md`, `Final_project/prompt-logs/LandonC-26.md`

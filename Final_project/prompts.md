@@ -299,3 +299,33 @@
 - **What they asked:** have you committed all changed made in this session (tagged `Final_project/app.js`)
 - **What changed:** Checked the latest local and remote commits and identified remaining untracked project files.
 - **Worked:** Partly; the app fixes and prompt-log changes are committed and pushed, but the untracked files remain uncommitted.
+
+## 2026-12-07 23:15
+- **Who:** LandonC-26
+- **What they asked:** Asked whether anything else was needed before running the acceptance, invalid-input, regression, and 250-record checks.
+- **What changed:** Reviewed the spec and fixtures and pulled the latest changes. Initial browser testing was blocked because Node.js and browser controls were unavailable in that session.
+- **Worked:** Partly; fixtures were confirmed, but interactive acceptance checks had not yet run.
+
+## 2026-12-07 23:15
+- **Who:** LandonC-26
+- **What they asked:** Asked what setup would let the acceptance checks run properly.
+- **What changed:** Identified Node.js and a browser test runner as the missing setup.
+- **Worked:** Yes; the required setup was clear.
+
+## 2026-12-07 23:15
+- **Who:** LandonC-26
+- **What they asked:** Requested Node.js and a browser test runner.
+- **What changed:** Installed Node.js LTS and Playwright. The bundled browser download was rejected by approval review, so setup continued with the existing Chrome installation.
+- **Worked:** Partly; runtime and runner installed, then Chrome was configured in a follow-up.
+
+## 2026-12-07 23:15
+- **Who:** LandonC-26
+- **What they asked:** Asked whether there was an easier or simpler setup route.
+- **What changed:** Suggested using the existing Chrome browser with Playwright.
+- **Worked:** Yes; it avoided a separate browser download.
+
+## 2026-12-07 23:15
+- **Who:** LandonC-26
+- **What they asked:** Approved configuring Playwright to use installed Chrome.
+- **What changed:** Added Playwright configuration, a local static server, a smoke test, and setup instructions. The browser smoke test passed.
+- **Worked:** Yes; 1 browser smoke test passed.
