@@ -331,3 +331,10 @@
 
 **Summary of response:** Checked the current branch and remote; no app or repository changes were pending. Added this required prompt-log entry and committed and pushed it.
 **Files changed:** `prompts.md`, `prompt-logs/LandonC-26.md`
+
+## 2026-12-08 12:39 (local time)
+**Prompt:**
+> what is the language of this app?
+
+**Summary of response:** Explained that the app uses HTML for structure, CSS for styling, and JavaScript for behavior.
+**Files changed:** `prompts.md`, `prompt-logs/LandonC-26.md`
