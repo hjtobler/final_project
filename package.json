@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "start": "node test-server.js",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
